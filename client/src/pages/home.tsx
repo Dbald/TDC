@@ -66,7 +66,7 @@ const HomePage = () => {
       <Hero />
       <About />
       <Speaking />
-      <Newsletter />
+      {/* <Newsletter /> */}
       <Contact />
     </>
   );

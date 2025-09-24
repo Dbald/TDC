@@ -191,7 +191,8 @@ const Contact = () => {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <form 
+          <img src="https://res.cloudinary.com/dmcv3bbe0/image/upload/v1758743119/awe_puw1fp.png" alt="AWE Panel" />
+            {/* <form 
               className="bg-white/5 rounded-xl p-8 border border-white/10"
               onSubmit={handleSubmit}
             >
@@ -260,7 +261,7 @@ const Contact = () => {
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
               </Button>
-            </form>
+            </form> */}
           </motion.div>
         </div>
       </div>
