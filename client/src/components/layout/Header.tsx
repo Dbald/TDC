@@ -44,7 +44,7 @@ const Header = () => {
     )}>
       <div className="container mx-auto px-4 md:px-6 py-4">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-2" aria-label="The Devinci Code logo">
+          <Link href="/" onClick={() => handleLinkClick('hero')} className="flex items-center space-x-2" aria-label="The Devinci Code logo">
             <TDCLogo className="h-8 md:h-10" />
           </Link>
           
@@ -68,6 +68,12 @@ const Header = () => {
               className="font-heading text-white/80 hover:text-white transition-colors duration-300 hover:text-shadow-sm"
             >
               About
+            </button>
+            <button 
+              onClick={() => handleLinkClick('reels')}
+              className="font-heading text-white/80 hover:text-white transition-colors duration-300 hover:text-shadow-sm"
+            >
+              Reels
             </button>
             {/* <button 
               onClick={() => handleLinkClick('projects')}
@@ -111,6 +117,12 @@ const Header = () => {
             >
               About
             </button>
+            <Button 
+              onClick={() => handleLinkClick('reels')}
+              className="font-heading text-white/80 hover:text-white transition-colors duration-300 hover:text-shadow-sm"
+            >
+              Reels
+            </Button>
             {/* <button 
               onClick={() => handleLinkClick('projects')}
               className="font-heading text-white/80 hover:text-white py-2 transition-colors duration-300"

@@ -1,5 +1,6 @@
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
+import ReelsCarousel from "@/components/sections/Reels";
 import Speaking from "@/components/sections/Speaking";
 import Newsletter from "@/components/sections/Newsletter";
 import Contact from "@/components/sections/Contact";
@@ -65,6 +66,7 @@ const HomePage = () => {
 
       <Hero />
       <About />
+      <ReelsCarousel />
       <Speaking />
       {/* <Newsletter /> */}
       <Contact />

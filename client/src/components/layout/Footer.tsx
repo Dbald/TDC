@@ -60,6 +60,14 @@ const Footer = () => {
                   About
                 </button>
               </li>
+              <li>
+                <button 
+                  onClick={() => scrollToSection('reels')} 
+                  className="text-white/70 hover:text-white transition-colors duration-300"
+                >
+                  Reels
+                </button>
+              </li>
               {/* <li>
                 <button 
                   onClick={() => scrollToSection('projects')} 
