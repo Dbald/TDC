@@ -1,123 +1,180 @@
-import { useEffect, useRef } from 'react';
-import * as THREE from 'three';
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
+
+const MODEL_URL = "./src/assets/city.glb";
 
 const HeroCanvas = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  
+
   useEffect(() => {
     if (!containerRef.current) return;
-    
-    // Scene
+
+    // === SCENE ===
     const scene = new THREE.Scene();
-    
-    // Camera
+
+    // === CAMERA ===
     const camera = new THREE.PerspectiveCamera(
       75,
       window.innerWidth / window.innerHeight,
       0.1,
       1000
     );
-    camera.position.z = 20;
-    
-    // Renderer
-    const renderer = new THREE.WebGLRenderer({ 
+    camera.position.z = 4;
+
+    // === RENDERER ===
+    const renderer = new THREE.WebGLRenderer({
       antialias: true,
-      alpha: true
+      alpha: true,
     });
-    renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
     containerRef.current.appendChild(renderer.domElement);
-    
-    // Create a particle system
+
+    // === PARTICLES ===
+    const isMobile = window.innerWidth < 768;
+    const particlesCount = isMobile ? 400 : 1000;
+
     const particlesGeometry = new THREE.BufferGeometry();
-    const particlesCount = 1000;
-    
-    const posArray = new Float32Array(particlesCount * 3);
-    
-    for (let i = 0; i < particlesCount * 3; i++) {
-      // x, y, z position of each particle
-      posArray[i] = (Math.random() - 0.5) * 50;
+    const positions = new Float32Array(particlesCount * 3);
+    const colors = new Float32Array(particlesCount * 3);
+
+    const color1 = new THREE.Color("#B026FF");
+    const color2 = new THREE.Color("#00FFFF");
+    const color3 = new THREE.Color("#39FF14");
+
+    for (let i = 0; i < particlesCount; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 50;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 50;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 50;
+
+      const colorIndex = i % 3;
+      const c = colorIndex === 0 ? color1 : colorIndex === 1 ? color2 : color3;
+      colors[i * 3] = c.r;
+      colors[i * 3 + 1] = c.g;
+      colors[i * 3 + 2] = c.b;
     }
-    
-    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
-    
-    // Material with custom colors for different particles
+
+    particlesGeometry.setAttribute(
+      "position",
+      new THREE.BufferAttribute(positions, 3)
+    );
+    particlesGeometry.setAttribute(
+      "color",
+      new THREE.BufferAttribute(colors, 3)
+    );
+
     const particlesMaterial = new THREE.PointsMaterial({
-      size: 0.08,
+      size: isMobile ? 0.09 : 0.08,
       transparent: true,
       opacity: 0.8,
       vertexColors: true,
+      depthWrite: false,
     });
-    
-    // Create colors for particles
-    const colors = new Float32Array(particlesCount * 3);
-    
-    const color1 = new THREE.Color('#B026FF'); // Neon Purple
-    const color2 = new THREE.Color('#00FFFF'); // Electric Blue
-    const color3 = new THREE.Color('#39FF14'); // Neon Green
-    
-    for (let i = 0; i < particlesCount; i++) {
-      const colorIndex = i % 3;
-      const color = colorIndex === 0 ? color1 : colorIndex === 1 ? color2 : color3;
-      
-      colors[i * 3] = color.r;
-      colors[i * 3 + 1] = color.g;
-      colors[i * 3 + 2] = color.b;
-    }
-    
-    particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    
-    // Particles
-    const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+
+    const particlesMesh = new THREE.Points(
+      particlesGeometry,
+      particlesMaterial
+    );
     scene.add(particlesMesh);
-    
-    // Handle resize
+
+    // === LIGHTS ===
+    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 1.6);
+    directionalLight.position.set(5, 10, -10);
+    scene.add(directionalLight);
+
+    // === MODEL LOADING ===
+    const loader = new GLTFLoader();
+    let model: THREE.Object3D | null = null;
+    let mixer: THREE.AnimationMixer | null = null;
+    const clock = new THREE.Clock();
+
+    loader.load(
+      MODEL_URL,
+      (gltf) => {
+        model = gltf.scene;
+
+        model.position.set(3, -1, -3);
+        model.rotation.set(0, 0, 0);
+        model.scale.set(2, 2, 2);
+
+        // scene.add(model);
+
+        if (gltf.animations && gltf.animations.length > 0) {
+          mixer = new THREE.AnimationMixer(model);
+          mixer.clipAction(gltf.animations[0]).play();
+        }
+      },
+      undefined,
+      (error) => console.error("Model load error:", error)
+    );
+
+    // === RESIZE ===
     const handleResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setSize(width, height);
     };
-    
-    window.addEventListener('resize', handleResize);
-    
-    // Mouse interaction
-    const mouse = {
-      x: 0,
-      y: 0
+    window.addEventListener("resize", handleResize);
+
+    // === MOUSE PARALLAX ===
+    const mouse = { x: 0, y: 0 };
+    const handleMouseMove = (e: MouseEvent) => {
+      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
     };
-    
-    document.addEventListener('mousemove', (event) => {
-      mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-      mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
-    });
-    
-    // Animation
+    document.addEventListener("mousemove", handleMouseMove);
+
+    // === ANIMATION LOOP ===
+    let animationId: number;
+
     const animate = () => {
-      requestAnimationFrame(animate);
-      
-      particlesMesh.rotation.x += 0.0005;
-      particlesMesh.rotation.y += 0.0003;
-      
-      // Follow mouse with slight movement
-      particlesMesh.rotation.x += mouse.y * 0.0003;
-      particlesMesh.rotation.y += mouse.x * 0.0003;
-      
+      animationId = requestAnimationFrame(animate);
+
+      const time = performance.now() * 0.0002;
+      const delta = clock.getDelta();
+
+      // particle movement
+      particlesMesh.rotation.x += 0.0005 + mouse.y * 0.0004;
+      particlesMesh.rotation.y += 0.0003 + mouse.x * 0.0004;
+
+      const breathing = 0.6 + Math.sin(time * 4) * 0.2;
+      particlesMaterial.opacity = breathing;
+
+      particlesMesh.position.z = Math.sin(time) * 2;
+
+      // model animation
+      if (mixer) mixer.update(delta);
+      if (model) model.rotation.y += 0.00003;
+
       renderer.render(scene, camera);
     };
-    
+
     animate();
-    
-    // Clean up
+
+    // === CLEANUP ===
     return () => {
-      window.removeEventListener('resize', handleResize);
-      document.removeEventListener('mousemove', animate);
-      containerRef.current?.removeChild(renderer.domElement);
+      window.removeEventListener("resize", handleResize);
+      document.removeEventListener("mousemove", handleMouseMove);
+      cancelAnimationFrame(animationId);
+
       particlesGeometry.dispose();
       particlesMaterial.dispose();
+      renderer.dispose();
+
+      if (containerRef.current?.contains(renderer.domElement)) {
+        containerRef.current.removeChild(renderer.domElement);
+      }
     };
   }, []);
-  
-  return <div ref={containerRef} className="absolute inset-0" aria-hidden="true" />;
+
+  return (
+    <div ref={containerRef} className="absolute inset-0" aria-hidden="true" />
+  );
 };
 
 export default HeroCanvas;

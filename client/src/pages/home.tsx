@@ -2,6 +2,7 @@ import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import ReelsCarousel from "@/components/sections/Reels";
 import Speaking from "@/components/sections/Speaking";
+import TrustedBy from "@/components/sections/TrustedBy";
 import Newsletter from "@/components/sections/Newsletter";
 import Contact from "@/components/sections/Contact";
 import { useEffect } from "react";
@@ -68,6 +69,7 @@ const HomePage = () => {
       <About />
       <ReelsCarousel />
       <Speaking />
+      <TrustedBy />
       {/* <Newsletter /> */}
       <Contact />
     </>
