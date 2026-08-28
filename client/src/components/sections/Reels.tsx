@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Keyboard } from "swiper/modules";
 import "swiper/swiper-bundle.css";
+import { codeEntries } from "@/content/code";
 
 type ShortItem = {
   url: string;               // shorts/watch URL or plain ID
@@ -13,29 +14,16 @@ type ShortItem = {
   secondary?: { label: string; href: string }; // e.g., “Project” / “Portfolio”
 };
 
-const ITEMS: ShortItem[] = [
-  {
-    url: "https://youtube.com/shorts/1PgZzw5a-gM",
-    title: "3D Scan Example",
-    caption: "Utilized a 3D scan and custom extruded mesh assets to construct a scene of my skateboarding model within Blender.",
-    primary: { label: "Watch on YouTube", href: "https://youtube.com/shorts/1PgZzw5a-gM" },
-    secondary: { label: "Watch on Instagram", href: "https://www.instagram.com/p/DPh6zqokdPf/" },
-  },
-  {
-    url: "https://youtube.com/shorts/PnzuI_uHgxk",
-    title: "Reels: StoryLab Teaser",
-    caption: "Designed and rendered a living room environment using Blender for modeling and Meshy AI for asset generation.",
-    primary: { label: "Watch on YouTube", href: "https://youtube.com/shorts/PnzuI_uHgxk" },
-    secondary: { label: "Watch on Instagram", href: "https://www.instagram.com/reel/DO885bOj5gO/" },
-  },
-  {
-    url: "https://youtube.com/shorts/zV2imiUDXdI",
-    title: "Tyler Content",
-    caption: "When Tyler, The Creator released his new album, I felt inspired to create some original content in response.",
-    primary: { label: "Watch on YouTube", href: "https://youtube.com/shorts/zV2imiUDXdI" },
-    secondary: { label: "Watch on Instagram", href: "https://www.instagram.com/p/DMgvO1VPVsC/" },
-  },
-];
+/** Short-form entries from The Code that carry a video embed. */
+const ITEMS: ShortItem[] = codeEntries
+  .filter((entry) => entry.media?.type === "embed")
+  .map((entry) => ({
+    url: entry.media!.src,
+    title: entry.title,
+    caption: entry.summary,
+    primary: entry.links?.[0],
+    secondary: entry.links?.[1],
+  }));
 
 /** Extract a YouTube ID from shorts/watch/embed/ID */
 function toId(input: string): string {
@@ -126,7 +114,7 @@ export default function ShortsCarouselTDCWithCaptions() {
       />
 
       <h2 className="relative z-[1] text-2xl sm:text-3xl font-extrabold text-center tracking-wide mb-8">
-        Featured Reels
+        Short Form
       </h2>
 
       <div ref={containerRef} className="relative z-[1]">
