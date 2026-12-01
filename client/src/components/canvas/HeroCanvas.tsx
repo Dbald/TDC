@@ -1,8 +1,20 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 
-const MODEL_URL = "./src/assets/city.glb";
+/**
+ * The city model is not currently rendered — `scene.add(loaded)` below is
+ * commented out — and the asset is ~21 MB uncompressed, so loading it would
+ * cost every visitor that download for nothing.
+ *
+ * To bring it back: compress the .glb (Draco or meshopt), drop it at
+ * `public/models/city.glb`, flip this to true, and uncomment `scene.add(loaded)`.
+ * Kept as a runtime path rather than a bundled import so the asset never ships
+ * while the flag is off.
+ */
+const ENABLE_CITY_MODEL = false;
+const MODEL_URL = "/models/city.glb";
 
 const HeroCanvas = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -86,30 +98,33 @@ const HeroCanvas = () => {
     scene.add(directionalLight);
 
     // === MODEL LOADING ===
-    const loader = new GLTFLoader();
     let model: THREE.Object3D | null = null;
     let mixer: THREE.AnimationMixer | null = null;
     const clock = new THREE.Clock();
 
-    loader.load(
-      MODEL_URL,
-      (gltf) => {
-        model = gltf.scene;
+    if (ENABLE_CITY_MODEL) {
+      const loader = new GLTFLoader();
+      loader.load(
+        MODEL_URL,
+        (gltf: GLTF) => {
+          const loaded = gltf.scene;
+          model = loaded;
 
-        model.position.set(3, -1, -3);
-        model.rotation.set(0, 0, 0);
-        model.scale.set(2, 2, 2);
+          loaded.position.set(3, -1, -3);
+          loaded.rotation.set(0, 0, 0);
+          loaded.scale.set(2, 2, 2);
 
-        // scene.add(model);
+          // scene.add(loaded);
 
-        if (gltf.animations && gltf.animations.length > 0) {
-          mixer = new THREE.AnimationMixer(model);
-          mixer.clipAction(gltf.animations[0]).play();
-        }
-      },
-      undefined,
-      (error) => console.error("Model load error:", error)
-    );
+          if (gltf.animations && gltf.animations.length > 0) {
+            mixer = new THREE.AnimationMixer(loaded);
+            mixer.clipAction(gltf.animations[0]).play();
+          }
+        },
+        undefined,
+        (error: unknown) => console.error("Model load error:", error)
+      );
+    }
 
     // === RESIZE ===
     const handleResize = () => {

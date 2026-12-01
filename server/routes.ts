@@ -102,15 +102,7 @@ app.post("/api/subscribe", async (req, res) => {
     // Try to send, but DO NOT throw if it fails
     let sent = false;
     try {
-      // prefer HTTP email provider (see section 2 below)
-      if (process.env.RESEND_API_KEY) {
-        await sendEmailViaResend({
-          to: email,
-          subject: "Please confirm your subscription",
-          html,
-        });
-        sent = true;
-      } else if (transporter) {
+      if (transporter) {
         await transporter.sendMail({
           from: `"The Devinci Code" <${process.env.SMTP_USER}>`,
           to: email,
@@ -167,9 +159,7 @@ app.post("/api/subscribe", async (req, res) => {
 
 
   // CONTACT – unchanged, now uses the transporter defined above
-  app.post("/api/contact", async (req, res, next) => {
-    console.log("[contact] body:", req.body);
-    next();
+  app.post("/api/contact", async (req, res) => {
     try {
       const validData = insertContactSchema.parse(req.body);
       const contact = await storage.createContact(validData);

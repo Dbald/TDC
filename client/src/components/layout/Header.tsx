@@ -1,58 +1,84 @@
-import { useState, useEffect, useCallback } from 'react';
-import { Link } from 'wouter';
-import { Button } from "@/components/ui/button";
-import { cn } from '@/lib/utils';
-import TDCLogo from '@/components/TDCLogo';
-import { Menu, X } from 'lucide-react';
+import { useState, useEffect, useCallback } from "react";
+import { Link, useLocation } from "wouter";
+import { Menu, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import TDCLogo from "@/components/TDCLogo";
+import { nav } from "@/content/site";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
+  const [location] = useLocation();
 
   const handleScroll = useCallback(() => {
-    if (window.scrollY > 50) {
-      setScrolled(true);
-    } else {
-      setScrolled(false);
-    }
+    setScrolled(window.scrollY > 50);
   }, []);
 
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
-  // Close menu when clicking on a link
-  const handleLinkClick = (id: string) => {
+  // Close the mobile menu whenever the route changes
+  useEffect(() => {
     setIsMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  }, [location]);
+
+  // Lock body scroll while the mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMenuOpen]);
+
+  const isActive = (href: string) =>
+    href === "/" ? location === "/" : location.startsWith(href);
 
   return (
-    <header className={cn(
-      "fixed w-full top-0 z-50 transition-all duration-300",
-      scrolled ? "bg-black/90 backdrop-blur-md border-b border-white/5" : "bg-primary/80 backdrop-blur-md border-b border-white/5"
-    )}>
+    <header
+      className={cn(
+        "fixed w-full top-0 z-50 transition-all duration-300 border-b",
+        scrolled
+          ? "bg-black/90 backdrop-blur-md border-white/10"
+          : "bg-black/40 backdrop-blur-sm border-transparent"
+      )}
+    >
       <div className="container mx-auto px-4 md:px-6 py-4">
-        <div className="flex items-center justify-between">
-          <Link href="/" onClick={() => handleLinkClick('hero')} className="flex items-center space-x-2" aria-label="The Devinci Code logo">
+        <div className="flex items-center justify-between gap-6">
+          <Link
+            href="/"
+            className="flex items-center"
+            aria-label="The Devinci Code — home"
+          >
             <TDCLogo className="h-8 md:h-10" />
           </Link>
-          
-          {/* Mobile Menu Button */}
-          <button 
-            onClick={toggleMenu}
-            className="md:hidden text-white focus:outline-none" 
-            aria-label="Toggle menu"
+
+          {/* Desktop navigation */}
+          <nav className="hidden lg:flex items-center gap-8">
+            {nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "font-heading text-sm transition-colors duration-300",
+                  isActive(item.href)
+                    ? "text-[#ffde59]"
+                    : "text-white/70 hover:text-white"
+                )}
+                aria-current={isActive(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <button
+            onClick={() => setIsMenuOpen((open) => !open)}
+            className="lg:hidden text-white"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? (
               <X className="h-6 w-6" />
@@ -60,97 +86,31 @@ const Header = () => {
               <Menu className="h-6 w-6" />
             )}
           </button>
-          
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            <button 
-              onClick={() => handleLinkClick('about')}
-              className="font-heading text-white/80 hover:text-white transition-colors duration-300 hover:text-shadow-sm"
-            >
-              About
-            </button>
-            <button 
-              onClick={() => handleLinkClick('reels')}
-              className="font-heading text-white/80 hover:text-white transition-colors duration-300 hover:text-shadow-sm"
-            >
-              Reels
-            </button>
-            {/* <button 
-              onClick={() => handleLinkClick('projects')}
-              className="font-heading text-white/80 hover:text-white transition-colors duration-300 hover:text-shadow-sm"
-            >
-              Projects
-            </button> */}
-            <button 
-              onClick={() => handleLinkClick('speaking')}
-              className="font-heading text-white/80 hover:text-white transition-colors duration-300 hover:text-shadow-sm"
-            >
-              Speaking
-            </button>
-            {/* <button 
-              onClick={() => handleLinkClick('tutorials')}
-              className="font-heading text-white/80 hover:text-white transition-colors duration-300 hover:text-shadow-sm"
-            >
-              Tutorials
-            </button> */}
-            <Button 
-              onClick={() => handleLinkClick('contact')}
-              variant="outline" 
-              className="font-heading text-white border-[#ffde59] hover:bg-[#ffde59]/10 transition-all duration-300 neon-border rounded-md"
-            >
-              Contact
-            </Button>
-          </nav>
         </div>
       </div>
-      
-      {/* Mobile Navigation Menu */}
-      <div className={cn(
-        "md:hidden bg-dark w-full border-b border-white/5",
-        isMenuOpen ? "block" : "hidden"
-      )}>
-        <div className="container mx-auto px-4 py-4">
-          <nav className="flex flex-col space-y-4">
-            <button 
-              onClick={() => handleLinkClick('about')}
-              className="font-heading text-white/80 hover:text-white py-2 transition-colors duration-300"
-            >
-              About
-            </button>
-            <Button 
-              onClick={() => handleLinkClick('reels')}
-              className="font-heading text-white/80 hover:text-white transition-colors duration-300 hover:text-shadow-sm"
-            >
-              Reels
-            </Button>
-            {/* <button 
-              onClick={() => handleLinkClick('projects')}
-              className="font-heading text-white/80 hover:text-white py-2 transition-colors duration-300"
-            >
-              Projects
-            </button> */}
-            <button 
-              onClick={() => handleLinkClick('speaking')}
-              className="font-heading text-white/80 hover:text-white py-2 transition-colors duration-300"
-            >
-              Speaking
-            </button>
-            {/* <button 
-              onClick={() => handleLinkClick('tutorials')}
-              className="font-heading text-white/80 hover:text-white py-2 transition-colors duration-300"
-            >
-              Tutorials
-            </button> */}
-            <Button 
-              onClick={() => handleLinkClick('contact')}
-              variant="outline"
-              className="font-heading text-white border-[#ffde59] hover:bg-[#ffde59]/10 transition-all duration-300 inline-block text-center"
-            >
-              Contact
-            </Button>
-          </nav>
-        </div>
-      </div>
+
+      {/* Mobile navigation */}
+      {isMenuOpen && (
+        <nav className="lg:hidden border-t border-white/10 bg-black/95 backdrop-blur-md">
+          <div className="container mx-auto px-4 md:px-6 py-6 flex flex-col gap-1">
+            {nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "font-heading text-lg py-3 border-b border-white/5 transition-colors",
+                  isActive(item.href)
+                    ? "text-[#ffde59]"
+                    : "text-white/80 hover:text-white"
+                )}
+                aria-current={isActive(item.href) ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
     </header>
   );
 };
