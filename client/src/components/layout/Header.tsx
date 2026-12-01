@@ -4,11 +4,13 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import TDCLogo from "@/components/TDCLogo";
 import { nav } from "@/content/site";
+import { useIsPaper } from "@/hooks/use-theme-route";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [location] = useLocation();
+  const paper = useIsPaper();
 
   const handleScroll = useCallback(() => {
     setScrolled(window.scrollY > 50);
@@ -20,12 +22,10 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
-  // Close the mobile menu whenever the route changes
   useEffect(() => {
     setIsMenuOpen(false);
   }, [location]);
 
-  // Lock body scroll while the mobile menu is open
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? "hidden" : "";
     return () => {
@@ -36,6 +36,79 @@ const Header = () => {
   const isActive = (href: string) =>
     href === "/" ? location === "/" : location.startsWith(href);
 
+  if (paper) {
+    return (
+      <header
+        className={cn(
+          "fixed top-0 z-50 w-full transition-colors duration-300",
+          scrolled ? "bg-paper/95 backdrop-blur-sm" : "bg-paper"
+        )}
+      >
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="flex items-center justify-between gap-6 py-4 md:py-5">
+            <Link href="/" aria-label="The Devinci Code — home">
+              {/* Condensed wordmark, as drawn in the design */}
+              <span className="font-display text-3xl md:text-4xl italic tracking-tight text-ink">
+                TDC
+              </span>
+            </Link>
+
+            <nav className="hidden lg:flex items-center gap-9">
+              {nav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "text-[15px] font-bold transition-colors duration-200",
+                    isActive(item.href)
+                      ? "text-flag"
+                      : "text-ink hover:text-flag"
+                  )}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+
+            <button
+              onClick={() => setIsMenuOpen((o) => !o)}
+              className="lg:hidden text-ink"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+        </div>
+
+        {/* The red hairline that anchors the masthead */}
+        <div className="h-[3px] w-full bg-flag" />
+
+        {isMenuOpen && (
+          <nav className="lg:hidden bg-paper">
+            <div className="container mx-auto flex flex-col px-4 py-4 md:px-6">
+              {nav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "border-b border-ink/15 py-3.5 text-lg font-bold transition-colors",
+                    isActive(item.href) ? "text-flag" : "text-ink hover:text-flag"
+                  )}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        )}
+      </header>
+    );
+  }
+
+  // Dark theme — routes not yet converted to the paper design
   return (
     <header
       className={cn(
@@ -47,15 +120,10 @@ const Header = () => {
     >
       <div className="container mx-auto px-4 md:px-6 py-4">
         <div className="flex items-center justify-between gap-6">
-          <Link
-            href="/"
-            className="flex items-center"
-            aria-label="The Devinci Code — home"
-          >
+          <Link href="/" className="flex items-center" aria-label="The Devinci Code — home">
             <TDCLogo className="h-8 md:h-10" />
           </Link>
 
-          {/* Desktop navigation */}
           <nav className="hidden lg:flex items-center gap-8">
             {nav.map((item) => (
               <Link
@@ -63,9 +131,7 @@ const Header = () => {
                 href={item.href}
                 className={cn(
                   "font-heading text-sm transition-colors duration-300",
-                  isActive(item.href)
-                    ? "text-[#ffde59]"
-                    : "text-white/70 hover:text-white"
+                  isActive(item.href) ? "text-[#ffde59]" : "text-white/70 hover:text-white"
                 )}
                 aria-current={isActive(item.href) ? "page" : undefined}
               >
@@ -75,21 +141,16 @@ const Header = () => {
           </nav>
 
           <button
-            onClick={() => setIsMenuOpen((open) => !open)}
+            onClick={() => setIsMenuOpen((o) => !o)}
             className="lg:hidden text-white"
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
           >
-            {isMenuOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
+            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile navigation */}
       {isMenuOpen && (
         <nav className="lg:hidden border-t border-white/10 bg-black/95 backdrop-blur-md">
           <div className="container mx-auto px-4 md:px-6 py-6 flex flex-col gap-1">
@@ -99,9 +160,7 @@ const Header = () => {
                 href={item.href}
                 className={cn(
                   "font-heading text-lg py-3 border-b border-white/5 transition-colors",
-                  isActive(item.href)
-                    ? "text-[#ffde59]"
-                    : "text-white/80 hover:text-white"
+                  isActive(item.href) ? "text-[#ffde59]" : "text-white/80 hover:text-white"
                 )}
                 aria-current={isActive(item.href) ? "page" : undefined}
               >

@@ -156,3 +156,100 @@
   0% { text-shadow: 0 0 5px rgba(176, 38, 255, 0.5), 0 0 10px rgba(176, 38, 255, 0.3); }
   100% { text-shadow: 0 0 10px rgba(176, 38, 255, 0.8), 0 0 20px rgba(176, 38, 255, 0.5), 0 0 30px rgba(176, 38, 255, 0.3); }
 }
+
+/* ==========================================================================
+   Paper theme — the print/zine direction.
+   Scoped to `.theme-paper` so pages not yet converted keep the dark theme.
+   Colors sampled directly from the design mockup.
+   ========================================================================== */
+
+.theme-paper {
+  --paper: #f8e0c8;
+  --paper-deep: #efd3b6;
+  --ink: #121216;
+  --flag: #f1401c;
+  --deep: #003068;
+
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+@layer components {
+  /* Heavy condensed poster headline */
+  .poster {
+    /* 0.9 is the tightest Anton's cap height tolerates without lines colliding */
+    @apply font-display uppercase leading-[0.9] tracking-[-0.01em];
+    /* Anton ships light by default; a hairline stroke matches the mockup's weight */
+    -webkit-text-stroke: 0.6px currentColor;
+  }
+
+  /* Hairline rule, the structural device throughout the layout */
+  .rule-flag {
+    @apply border-0 border-t-2 border-[color:var(--flag)];
+  }
+
+  .rule-ink {
+    @apply border-0 border-t border-[color:var(--ink)]/25;
+  }
+
+  /*
+   * Duotone photo treatment. The deep blue sits behind a grayscale image
+   * blended with `screen`, so shadows read blue and highlights blow out —
+   * the same separation as a two-ink print.
+   */
+  .duotone {
+    @apply relative overflow-hidden isolate;
+    background-color: var(--deep);
+  }
+
+  .duotone > img {
+    @apply block h-full w-full object-cover;
+    filter: grayscale(1) contrast(1.25) brightness(1.03);
+    mix-blend-mode: screen;
+  }
+
+  /* Halftone dot screen laid over the duotone */
+  .duotone::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0;
+    background-image: radial-gradient(
+      circle at center,
+      rgba(0, 0, 0, 0.55) 0.8px,
+      transparent 1.1px
+    );
+    background-size: 3px 3px;
+    mix-blend-mode: soft-light;
+    opacity: 0.85;
+  }
+
+  /* Angled frame — the parallelogram crop from the mockup */
+  .skew-frame {
+    clip-path: polygon(7% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  @media (max-width: 767px) {
+    .skew-frame {
+      clip-path: polygon(4% 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+}
+
+/*
+ * Paper grain. One fixed overlay above the background and below the content,
+ * so the whole page shares a single consistent tooth.
+ */
+.theme-paper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+.theme-paper > * {
+  position: relative;
+  z-index: 1;
+}

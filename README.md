@@ -46,6 +46,46 @@ ever showing an empty section.
 
 See **[CONTENT-TODO.md](./CONTENT-TODO.md)** for what still needs your input.
 
+## Design system — the paper direction
+
+The site is mid-rollout from the previous dark/neon theme to a print-inspired
+"paper" direction. **The homepage is converted; the other six pages still use
+the dark theme.**
+
+Which routes get which theme is controlled in one place:
+`client/src/hooks/use-theme-route.ts`. Add a route to `PAPER_ROUTES` as it is
+converted. `Header` and `Footer` read that hook and render the matching
+variant, so the site stays coherent while the rollout is in progress.
+
+### Tokens
+
+Sampled directly from the design mockup, defined as Tailwind colors and as CSS
+variables under `.theme-paper` in `client/src/index.css`:
+
+| Token | Value | Role |
+| --- | --- | --- |
+| `paper` | `#F8E0C8` | Page ground |
+| `ink` | `#121216` | Body and display type |
+| `flag` | `#F1401C` | Rules, marks, primary action |
+| `deep` | `#003068` | Duotone shadow ink, inverted panels |
+
+### Type
+
+- **Display** — `font-display` (Anton), used via the `.poster` class: uppercase,
+  `leading-[0.9]`, hairline text-stroke. 0.9 is the tightest Anton's cap height
+  tolerates before lines collide.
+- **Body** — Inter, leaning on 700/800 weights; the design's voice is bold, not light.
+
+### Treatments
+
+- `.duotone` — deep-blue ground with a grayscale image blended `screen` over it,
+  so shadows read blue and highlights blow out, like a two-ink print. A halftone
+  dot screen is laid over via `::after`.
+- `.skew-frame` — the angled parallelogram crop used on the hero plate.
+- `.theme-paper::before` — a single fixed SVG grain overlay for the whole page.
+- `Marks.tsx` — crosshair, plus and square register marks. Decorative only, so
+  they are hidden from assistive tech.
+
 ## Tech stack
 
 - **Frontend** — React 18, TypeScript, Vite, Tailwind, shadcn/ui, wouter,

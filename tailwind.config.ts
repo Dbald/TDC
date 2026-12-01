@@ -8,6 +8,8 @@ export default {
       // Matches the families loaded in client/index.html
       fontFamily: {
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        // Heavy condensed display face for the print-poster headlines
+        display: ["Anton", "Haettenschweiler", "Impact", "sans-serif"],
         heading: ["Space Grotesk", "Inter", "ui-sans-serif", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
@@ -17,6 +19,13 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        // Sampled from the design mockup
+        paper: "#F8E0C8",
+        "paper-deep": "#EFD3B6",
+        ink: "#121216",
+        flag: "#F1401C",
+        deep: "#003068",
+
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ScrollToTop from "@/components/common/ScrollToTop";
+import { useIsPaper } from "@/hooks/use-theme-route";
 import HomePage from "@/pages/home";
 import WorkPage from "@/pages/work";
 import ProjectPage from "@/pages/project";
@@ -30,19 +31,37 @@ function Router() {
   );
 }
 
+/**
+ * Routes converted to the paper design get `.theme-paper`; the rest keep the
+ * dark theme until they are converted too.
+ */
+function Shell() {
+  const paper = useIsPaper();
+
+  return (
+    <div
+      className={
+        paper
+          ? "theme-paper flex min-h-screen flex-col"
+          : "flex min-h-screen flex-col bg-black text-white"
+      }
+    >
+      <Header />
+      <main className="flex-grow">
+        <Router />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
         <ScrollToTop />
-        <div className="flex flex-col min-h-screen bg-black text-white">
-          <Header />
-          <main className="flex-grow">
-            <Router />
-          </main>
-          <Footer />
-        </div>
+        <Shell />
       </TooltipProvider>
     </QueryClientProvider>
   );

@@ -95,3 +95,42 @@ forward, since I could not verify it. Add it back if it's accurate.
       domain differs. This drives canonical tags and OG URLs.
 - [ ] Talk titles in `talks` — two of the three are new suggestions, not talks
       you have confirmed giving.
+
+## 6. Artwork for the paper redesign
+
+The homepage now runs the print/zine design. Three asset gaps are worth knowing
+about — none of them block the page, but each limits how close it gets to the
+mockup.
+
+- [ ] **Hero collage.** The mockup's hero is a cut-out portrait composited over a
+      space scene. The site applies a CSS duotone + halftone treatment to
+      `site.portrait`, which reproduces the *ink* convincingly but cannot
+      reproduce the *collage* — it will show whatever background the source
+      photo has. To match the mockup, produce a flattened collage image
+      (cut-out + space plate) and point `site.portrait` at it; the duotone
+      treatment will then sit over it correctly.
+- [ ] **Story card photography.** The mockup's card row is photo-led ("Inside my
+      classroom", "On stage at AWE", "Dive into Ocean Explorer"). Projects
+      without a `media` image fall back to a typographic plate in the house
+      palette — correct, but far weaker. Adding one strong image per featured
+      project is the single biggest visual upgrade available.
+- [ ] **Self-host the collaborator logos.** `collaborators` in `site.ts`
+      currently hotlinks logos straight from `awexr.com`, `logodix.com`,
+      `mbusa.com` and `oaklandca.gov`. Hotlinking third-party assets is fragile
+      (they can move, change, or block it) and leaks a referrer to those
+      domains on every page view. Download them, commit them under
+      `public/logos/`, and point the entries at the local copies.
+
+## 7. One decision for you: the Three.js hero canvas
+
+`client/src/components/canvas/HeroCanvas.tsx` — the particle field behind the
+old dark hero — is **no longer referenced by anything**. The paper design puts
+a duotone portrait plate where it used to sit.
+
+Dropping it tree-shook Three.js out of the bundle entirely: client JS went from
+**1,082 kB to 617 kB** (gzip 315 kB → 198 kB). The file is still in the repo and
+`three` / `@types/three` are still in `package.json`, so nothing is lost.
+
+- [ ] Decide: bring the canvas back somewhere (it would re-add ~465 kB), or
+      delete `HeroCanvas.tsx`, `client/src/assets/city.glb` and the `three`
+      dependencies and keep the smaller bundle.
