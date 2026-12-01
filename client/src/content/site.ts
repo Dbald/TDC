@@ -184,3 +184,29 @@ export const stories = [
     alt: "Illustration of a yellow butterflyfish swimming over a coral reef",
   },
 ];
+
+/**
+ * About Devin — shown as a character profile inside the realm at /about.
+ * Everything here is real content: no invented stats or ratings.
+ */
+export const about = {
+  class: "Creative technologist",
+  guild: "Devinci Global",
+  bio: [
+    "I work at the intersection of WebXR, spatial computing, AI, immersive education, and interactive media — building experiences that run on the open web, and teaching other people to build them too.",
+    "My work spans university coursework, national laboratory research, brand experiences, and self-directed prototypes. The through-line is the same in all of it: take something that only works in a research demo, and make it work for real people on the devices they already own.",
+    "Alongside the building, I teach. I speak at conferences, run hands-on workshops, and publish what I learn — because a technology only matters once enough people can actually use it.",
+  ],
+  /** Drawn from the stack across the projects and the intro. */
+  skills: [
+    "WebXR",
+    "Three.js",
+    "React",
+    "Spatial computing",
+    "Interactive 3D",
+    "AI experiments",
+    "Immersive learning",
+    "Workshops & teaching",
+    "Public speaking",
+  ],
+};

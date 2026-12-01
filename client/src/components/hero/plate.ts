@@ -96,5 +96,5 @@ export const ORBIT_KEYFRAMES = (() => {
 /** Moon diameter as a fraction of the art width. */
 export const MOON_SIZE = "10.3%";
 
-/** Set just before navigating so the realm knows it was entered via the expand. */
+/** Set just before navigating so the About realm knows it was entered via the expand. */
 export const realmEntry = { fromHero: false };

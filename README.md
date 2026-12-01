@@ -23,7 +23,7 @@ it, surfaced at the point where someone wants to hire.
 | `/work/:slug` | Project detail — challenge, role, what was built, tech, results. |
 | `/the-code` | Thought leadership: episodes, tutorials, explainers, field notes. |
 | `/building` | Work in progress, with each item's real stage stated. |
-| `/about` | Professional story, speaking, teaching. |
+| `/about` | The realm: Devin in the hero scene, with a character-profile panel — story, skills, projects, collaborators, talks. |
 | `/work-with-me` | Services and contact — routes into Devinci Global. |
 
 ## Editing content
@@ -49,7 +49,7 @@ See **[CONTENT-TODO.md](./CONTENT-TODO.md)** for what still needs your input.
 ## Design system — the paper direction
 
 The site is mid-rollout from the previous dark/neon theme to a print-inspired
-"paper" direction. **The homepage and `/meet` are converted; the other pages
+"paper" direction. **The homepage and About are converted; the other pages
 still use the dark theme.**
 
 Which routes get which theme is controlled in one place:
@@ -100,8 +100,11 @@ Each face was matched against crops of the mockup, not picked by eye:
   place on the page to fill the screen, its angled edge straightening, and
   ends on exactly the realm's first frame.
 
-`/meet` is the realm: Devin's introduction inside the scene, with routes into
-About, Work and Work With Me. Escape or Close returns to the homepage.
+**About is the realm.** "Meet Devin" flies into the hero picture and lands on
+`/about`: the scene fills the screen and a character-profile panel sits beside
+Devin (Bio, Skills, Quests, Allies, Achievements — all real content from
+`site.ts` and `projects.ts`). Visiting About from the nav fades straight in.
+Escape or Close goes back where the visitor came from.
 
 ## Tech stack
 

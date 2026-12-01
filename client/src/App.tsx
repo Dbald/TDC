@@ -14,7 +14,6 @@ import TheCodePage from "@/pages/the-code";
 import BuildingPage from "@/pages/building";
 import AboutPage from "@/pages/about";
 import WorkWithMePage from "@/pages/work-with-me";
-import MeetPage from "@/pages/meet";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -27,7 +26,6 @@ function Router() {
       <Route path="/building" component={BuildingPage} />
       <Route path="/about" component={AboutPage} />
       <Route path="/work-with-me" component={WorkWithMePage} />
-      <Route path="/meet" component={MeetPage} />
       <Route component={NotFound} />
     </Switch>
   );

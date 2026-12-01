@@ -32,7 +32,7 @@ const Hero = () => {
     e.preventDefault();
     const rect = plateRef.current?.getBoundingClientRect();
     if (reduce || !rect) {
-      setLocation("/meet");
+      setLocation("/about");
       return;
     }
     document.body.style.overflow = "hidden";
@@ -53,7 +53,7 @@ const Hero = () => {
 
       {/* Sits exactly over the chip painted into the art */}
       <a
-        href="/meet"
+        href="/about"
         onClick={enterRealm}
         className={cn(
           "absolute text-[2.75cqw] transition-colors duration-200 hover:bg-ink hover:text-paper",
@@ -110,7 +110,7 @@ const Hero = () => {
       </div>
 
       {expandFrom && (
-        <RealmExpand from={expandFrom} onDone={() => setLocation("/meet")} />
+        <RealmExpand from={expandFrom} onDone={() => setLocation("/about")} />
       )}
     </section>
   );
