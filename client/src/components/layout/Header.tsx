@@ -37,6 +37,8 @@ const Header = () => {
     href === "/" ? location === "/" : location.startsWith(href);
 
   if (paper) {
+    // Masthead geometry from the mockup: 28px gutters, red rule at 64px,
+    // inset to the gutters rather than running edge to edge.
     return (
       <header
         className={cn(
@@ -44,25 +46,22 @@ const Header = () => {
           scrolled ? "bg-paper/95 backdrop-blur-sm" : "bg-paper"
         )}
       >
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="flex items-center justify-between gap-6 py-4 md:py-5">
+        <div className="mx-auto max-w-[1700px] px-[var(--gutter)]">
+          <div className="flex h-[61px] items-center justify-between gap-6">
             <Link href="/" aria-label="The Devinci Code — home">
-              {/* Condensed wordmark, as drawn in the design */}
-              <span className="font-display text-3xl md:text-4xl italic tracking-tight text-ink">
+              <span className="wordmark text-[36px] text-ink lg:text-[clamp(36px,calc(3.06*var(--u)),52px)]">
                 TDC
               </span>
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-9">
+            <nav className="hidden items-center lg:flex lg:gap-[calc(3.2*var(--u))]">
               {nav.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "text-[15px] font-bold transition-colors duration-200",
-                    isActive(item.href)
-                      ? "text-flag"
-                      : "text-ink hover:text-flag"
+                    "font-humanist font-bold transition-colors duration-200 lg:text-[clamp(17px,calc(1.75*var(--u)),30px)]",
+                    isActive(item.href) ? "text-flag" : "text-ink hover:text-flag"
                   )}
                   aria-current={isActive(item.href) ? "page" : undefined}
                 >
@@ -73,27 +72,27 @@ const Header = () => {
 
             <button
               onClick={() => setIsMenuOpen((o) => !o)}
-              className="lg:hidden text-ink"
+              className="text-ink lg:hidden"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
             >
-              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {isMenuOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
             </button>
           </div>
+
+          {/* The red rule that anchors the masthead */}
+          <div className="h-[3px] w-full bg-flag" />
         </div>
 
-        {/* The red hairline that anchors the masthead */}
-        <div className="h-[3px] w-full bg-flag" />
-
         {isMenuOpen && (
-          <nav className="lg:hidden bg-paper">
-            <div className="container mx-auto flex flex-col px-4 py-4 md:px-6">
+          <nav className="bg-paper lg:hidden">
+            <div className="mx-auto flex flex-col px-[var(--gutter)] py-3">
               {nav.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "border-b border-ink/15 py-3.5 text-lg font-bold transition-colors",
+                    "border-b border-ink/15 py-3.5 font-humanist text-xl font-bold transition-colors",
                     isActive(item.href) ? "text-flag" : "text-ink hover:text-flag"
                   )}
                   aria-current={isActive(item.href) ? "page" : undefined}

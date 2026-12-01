@@ -5,6 +5,7 @@ import Reveal from "@/components/common/Reveal";
 import StoryCard from "@/components/common/StoryCard";
 import { Crosshair, Dots } from "@/components/common/Marks";
 import Hero from "@/components/sections/Hero";
+import Stories from "@/components/sections/Stories";
 import { featuredProjects } from "@/content/projects";
 import { featuredCode } from "@/content/code";
 import { currentBuilds } from "@/content/building";
@@ -42,10 +43,11 @@ const HomePage = () => (
     <Seo />
 
     <Hero />
+    <Stories />
 
     {/* Work, immediately after the introduction */}
     <section className="py-14 md:py-20">
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="mx-auto max-w-[1700px] px-[var(--gutter)]">
         <Reveal>
           <Masthead title="Selected Work" href="/work" linkLabel="All work" />
         </Reveal>
@@ -62,7 +64,7 @@ const HomePage = () => (
 
     {/* Who the work has been done with */}
     <section className="border-y-2 border-ink/15 py-10 md:py-12">
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="mx-auto max-w-[1700px] px-[var(--gutter)]">
         <p className="mb-7 font-mono text-xs font-bold uppercase tracking-[0.28em] text-ink/50">
           Selected clients &amp; collaborators
         </p>
@@ -82,7 +84,7 @@ const HomePage = () => (
 
     {/* How I think */}
     <section className="py-14 md:py-20">
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="mx-auto max-w-[1700px] px-[var(--gutter)]">
         <Reveal>
           <Masthead title="The Code" href="/the-code" linkLabel="Read & watch" />
         </Reveal>
@@ -117,7 +119,7 @@ const HomePage = () => (
 
     {/* Momentum, honestly labelled */}
     <section className="border-t-2 border-ink/15 py-14 md:py-20">
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="mx-auto max-w-[1700px] px-[var(--gutter)]">
         <Reveal>
           <Masthead
             title="Currently Building"
@@ -146,7 +148,7 @@ const HomePage = () => (
 
     {/* Route qualified interest into Devinci Global */}
     <section className="pb-20 pt-6 md:pb-28">
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="mx-auto max-w-[1700px] px-[var(--gutter)]">
         <Reveal>
           <div className="relative overflow-hidden bg-deep px-6 py-14 md:px-14 md:py-20">
             <Crosshair className="pointer-events-none absolute right-6 top-6 text-flag" />

@@ -5,7 +5,7 @@ import { useLocation } from "wouter";
  * Add routes here as each one is redesigned; everything else keeps the
  * previous dark theme so the site stays coherent mid-rollout.
  */
-const PAPER_ROUTES = ["/"];
+const PAPER_ROUTES = ["/", "/meet"];
 
 export function useIsPaper() {
   const [location] = useLocation();

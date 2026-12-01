@@ -49,8 +49,8 @@ See **[CONTENT-TODO.md](./CONTENT-TODO.md)** for what still needs your input.
 ## Design system — the paper direction
 
 The site is mid-rollout from the previous dark/neon theme to a print-inspired
-"paper" direction. **The homepage is converted; the other six pages still use
-the dark theme.**
+"paper" direction. **The homepage and `/meet` are converted; the other pages
+still use the dark theme.**
 
 Which routes get which theme is controlled in one place:
 `client/src/hooks/use-theme-route.ts`. Add a route to `PAPER_ROUTES` as it is
@@ -67,24 +67,41 @@ variables under `.theme-paper` in `client/src/index.css`:
 | `paper` | `#F8E0C8` | Page ground |
 | `ink` | `#121216` | Body and display type |
 | `flag` | `#F1401C` | Rules, marks, primary action |
-| `deep` | `#003068` | Duotone shadow ink, inverted panels |
+| `deep` | `#003068` | Plate ground, inverted panels |
+
+`--u` (1% of the viewport, capped at a 1700px viewport) and `--gutter` drive
+the hero's geometry, so the masthead scales as one piece like the mockup.
 
 ### Type
 
-- **Display** — `font-display` (Anton), used via the `.poster` class: uppercase,
-  `leading-[0.9]`, hairline text-stroke. 0.9 is the tightest Anton's cap height
-  tolerates before lines collide.
-- **Body** — Inter, leaning on 700/800 weights; the design's voice is bold, not light.
+Each face was matched against crops of the mockup, not picked by eye:
 
-### Treatments
+| Role | Face | Notes |
+| --- | --- | --- |
+| Headline (`.poster`) | Archivo Black | Narrowed to 70% on the width axis, plus a 0.03em stroke for weight. In the mockup "DEVINCI" runs 4.9× its cap height; this lands on it. |
+| Wordmark (`.wordmark`) | Archivo Black italic | Expanded to 112% |
+| Nav, body | Fira Sans | |
+| Hero tagline | Noto Sans 600 | Fira is ~13% too narrow for the mockup's line length |
+| Story captions | Montserrat 800 | Wider and rounder than Fira, as in the mockup |
 
-- `.duotone` — deep-blue ground with a grayscale image blended `screen` over it,
-  so shadows read blue and highlights blow out, like a two-ink print. A halftone
-  dot screen is laid over via `::after`.
-- `.skew-frame` — the angled parallelogram crop used on the hero plate.
-- `.theme-paper::before` — a single fixed SVG grain overlay for the whole page.
-- `Marks.tsx` — crosshair, plus and square register marks. Decorative only, so
-  they are hidden from assistive tech.
+### The hero scene and the realm
+
+`client/src/components/hero/` holds the hero plate:
+
+- `plate.ts` — every measurement taken from the mockup (plate crop, chip
+  position, register marks, the moon's orbit) plus `realmBox`, which places the
+  art full-screen.
+- `PlateScene.tsx` — renders the art inline (angled) or as the realm
+  (full-screen). With flat art the plate breathes slowly as one piece; with
+  `site.hero.layers` set, the moon orbits the ring, Earth drifts and the
+  portrait breathes and sways, each on its own rhythm, with pointer parallax.
+  All motion stops under `prefers-reduced-motion`.
+- `RealmExpand.tsx` — the "Meet Devin" transition: the plate grows from its
+  place on the page to fill the screen, its angled edge straightening, and
+  ends on exactly the realm's first frame.
+
+`/meet` is the realm: Devin's introduction inside the scene, with routes into
+About, Work and Work With Me. Escape or Close returns to the homepage.
 
 ## Tech stack
 
@@ -130,3 +147,6 @@ Copy `.env.example` to `.env`. **Never commit `.env`** — it is gitignored.
   at `public/models/city.glb`, flip the flag, and uncomment `scene.add(loaded)`.
 - **Client routing** — deep links rely on SPA fallback, handled by
   `public/_redirects` on static hosts and by the catch-all in `server/vite.ts`.
+- **Static files** live in the repo-root `public/`. `vite.config.ts` sets
+  `publicDir` explicitly: Vite's root is `client/`, so without it the root
+  `public/` (including `_redirects`) was silently left out of every build.

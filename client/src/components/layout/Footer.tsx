@@ -9,7 +9,7 @@ const PaperFooter = () => (
       <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <Link href="/" aria-label="The Devinci Code — home">
-            <span className="font-display text-4xl italic tracking-tight text-ink">
+            <span className="wordmark text-5xl text-ink">
               TDC
             </span>
           </Link>

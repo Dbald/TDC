@@ -35,7 +35,7 @@ const StoryCard = ({
         )}
       </div>
 
-      <h3 className="mt-4 text-xl font-bold leading-tight text-ink transition-colors duration-200 group-hover:text-flag md:text-2xl">
+      <h3 className="mt-4 font-caption text-xl font-extrabold leading-tight text-ink transition-colors duration-200 group-hover:text-flag md:text-2xl">
         {project.title}
       </h3>
 
