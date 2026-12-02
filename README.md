@@ -84,27 +84,43 @@ Each face was matched against crops of the mockup, not picked by eye:
 | Hero tagline | Noto Sans 600 | Fira is ~13% too narrow for the mockup's line length |
 | Story captions | Montserrat 800 | Wider and rounder than Fira, as in the mockup |
 
-### The hero scene and the realm
+### The hero scene and the About world
 
-`client/src/components/hero/` holds the hero plate:
+`client/src/components/hero/`:
 
-- `plate.ts` — every measurement taken from the mockup (plate crop, chip
-  position, register marks, the moon's orbit) plus `realmBox`, which places the
-  art full-screen.
-- `PlateScene.tsx` — renders the art inline (angled) or as the realm
-  (full-screen). With flat art the plate breathes slowly as one piece; with
-  `site.hero.layers` set, the moon orbits the ring, Earth drifts and the
-  portrait breathes and sways, each on its own rhythm, with pointer parallax.
-  All motion stops under `prefers-reduced-motion`.
-- `RealmExpand.tsx` — the "Meet Devin" transition: the plate grows from its
-  place on the page to fill the screen, its angled edge straightening, and
-  ends on exactly the realm's first frame.
+- `plate.ts` — every measurement taken from the mockup: the angled crop, chip
+  and register-mark positions, the moon's orbit, and `realmBox`, where the art
+  lands when it fills the screen.
+- `PlateScene.tsx` — the homepage panel. The art breathes slowly; Devin sits
+  on a separate layer (`PopOut`), cut out of the full original and registered
+  over the art, clipped only at the panel's bottom edge so his head breaks
+  out through the top. With `site.hero.layers` set, the moon orbits and Earth
+  drifts too.
+- `RealmExpand.tsx` — "Meet Devin": the panel grows to fill the screen, its
+  angled edge straightening, with the pop-out layer riding along.
 
-**About is the realm.** "Meet Devin" flies into the hero picture and lands on
-`/about`: the scene fills the screen and a character-profile panel sits beside
-Devin (Bio, Skills, Quests, Allies, Achievements — all real content from
-`site.ts` and `projects.ts`). Visiting About from the nav fades straight in.
-Escape or Close goes back where the visitor came from.
+`client/src/components/about/AboutWorld.tsx` — About. When arriving through
+Meet Devin, the camera pulls back: the full-body figure is scaled so its face
+sits exactly on the close-up's face, then both shrink together while
+cross-fading, so it reads as one person and a camera pulling away. Devin then
+floats in space with a ring and an orbiting moon, beside the character-profile
+panel. The face positions (`site.hero.face`, `about.figure.face`) were
+measured from the cutouts' silhouettes. All motion stops under
+`prefers-reduced-motion`.
+
+### Images
+
+All cutouts were made locally (`@imgly/background-removal-node`, run outside
+the repo), then cleaned up: translucent patches inside the figure filled,
+stray fragments removed.
+
+| File | What |
+| --- | --- |
+| `hero-plate.webp` | The original art, framed as in the mockup (central 89%) |
+| `hero-portrait.webp` | Devin cut out of the full original, for the pop-out |
+| `devin-fullbody.webp` | Devin cut out of the studio photo, for About |
+| `world-earth.webp`, `world-moon.webp` | Earth's horizon and the moon, lifted from the art |
+| `story-ocean.webp` | Interim art for the Ocean Explorer card |
 
 ## Tech stack
 

@@ -98,24 +98,17 @@ forward, since I could not verify it. Add it back if it's accurate.
 
 ## 6. Artwork for the paper redesign
 
-- [ ] **Hero art, original file.** The hero currently uses the plate cut out of
-      the design mockup (`public/images/hero-plate.webp`, 1006 × 589). It
-      matches the mockup but is soft on large and high-density screens, and it
-      has the register marks and the "Meet Devin" chip painted in. Send the
-      original high-resolution artwork, ideally without the chip and marks;
-      then set `site.hero.fromMockup` to `false`.
-- [ ] **Hero layers, for the motion.** For the moon to orbit and the portrait
-      to move on its own, the art needs splitting into three same-size images
-      in `site.hero.layers`: the space plate (no person, no moon), the moon on
-      its own, and the portrait cut out. Once they exist, re-trace the moon's
-      orbit in `plate.ts` against the real ring.
+Done: the hero uses your original artwork, and the About page uses your
+full-body photo. Both were cut out locally, at no Higgsfield cost.
+
+- [ ] **Hero layers, for the orbiting moon.** The pop-out portrait and the
+      moon are already cut out. The one missing piece is a clean background
+      plate: the hero art with Devin and the moon painted out. With it, set
+      `site.hero.layers` and the moon orbits on its own on the homepage too.
+      (Higgsfield: about 2 credits for the plate.)
 - [ ] **"Dive into Ocean Explorer".** The third story card uses the mockup's
       fish illustration and links to `/work` as a placeholder. Confirm what
       Ocean Explorer is, where it should link, and the image to use.
-- [ ] **Story card photography.** "Inside my classroom" and "On stage at AWE"
-      use your real teaching and AWE photos rather than the mockup's generated
-      ones, because they're presented as documentation. Swap in your new
-      images if you prefer them.
 - [ ] **Self-host the collaborator logos.** `collaborators` in `site.ts`
       hotlinks logos from `awexr.com`, `logodix.com`, `mbusa.com` and
       `oaklandca.gov`. That's fragile and leaks a referrer to those domains on

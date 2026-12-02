@@ -27,8 +27,9 @@ export const MARKS = {
 const FACE_X = 0.56;
 
 /**
- * Where the art sits in the realm. Shared by the realm page and the expand
- * transition, so the transition ends on exactly the realm's first frame.
+ * Where the art sits once the expand fills the screen. Shared by the expand
+ * transition and the About pull-back, so the pull-back starts on exactly the
+ * frame the expand ends on.
  *
  * Wide screens: the art covers the viewport. Narrow portrait screens: covering
  * would zoom in ~4×, so the art fills the top 60% instead, centred on the face,
@@ -96,5 +97,5 @@ export const ORBIT_KEYFRAMES = (() => {
 /** Moon diameter as a fraction of the art width. */
 export const MOON_SIZE = "10.3%";
 
-/** Set just before navigating so the About realm knows it was entered via the expand. */
+/** Set just before navigating so About knows it was entered via the expand. */
 export const realmEntry = { fromHero: false };

@@ -42,14 +42,13 @@ const Hero = () => {
 
   const overlay = (
     <>
-      {!site.hero.fromMockup && (
-        <>
+      {/* Register marks — frame furniture, drawn over the art */}
+      <>
           <Plus className="pointer-events-none absolute h-[2.4cqw] w-[2.4cqw] -translate-x-1/2 -translate-y-1/2 text-flag" style={MARKS.plusTop} />
           <Crosshair className="pointer-events-none absolute h-[4cqw] w-[4cqw] -translate-x-1/2 -translate-y-1/2 text-flag" style={MARKS.crosshair} />
           <Dots className="pointer-events-none absolute -translate-x-1/2 text-flag [&>span]:h-[0.9cqw] [&>span]:w-[0.9cqw]" style={MARKS.dots} />
           <Plus className="pointer-events-none absolute h-[2.4cqw] w-[2.4cqw] -translate-x-1/2 -translate-y-1/2 text-flag" style={MARKS.plusBottom} />
-        </>
-      )}
+      </>
 
       {/* Sits exactly over the chip painted into the art */}
       <a
@@ -101,7 +100,7 @@ const Hero = () => {
             animate={{ opacity: expandFrom ? 0 : 1, y: 0 }}
             transition={{ duration: expandFrom ? 0.01 : 0.7, delay: expandFrom ? 0 : 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
-            <PlateScene variant="inline" overlay={overlay} />
+            <PlateScene overlay={overlay} />
           </motion.div>
         </div>
 

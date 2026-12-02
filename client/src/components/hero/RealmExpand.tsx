@@ -1,8 +1,6 @@
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
-import { site } from "@/content/site";
-import { SceneArt } from "./PlateScene";
-import { ChipLabel } from "./Chip";
+import { PopOut, SceneArt } from "./PlateScene";
 import { CLIP_FULL, CLIP_SKEW, realmBox } from "./plate";
 
 const EASE = [0.65, 0, 0.35, 1] as const;
@@ -20,6 +18,7 @@ const RealmExpand = ({ from, onDone }: { from: DOMRect; onDone: () => void }) =>
   const transition = { duration: DURATION, ease: EASE };
 
   return createPortal(
+    <>
     <motion.div
       className="fixed z-[70] overflow-hidden bg-deep"
       initial={{ left: from.left, top: from.top, width: from.width, height: from.height, clipPath: CLIP_SKEW }}
@@ -34,9 +33,20 @@ const RealmExpand = ({ from, onDone }: { from: DOMRect; onDone: () => void }) =>
         animate={{ left: end.left, top: end.top, width: end.width, height: end.height }}
         transition={transition}
       >
-        <SceneArt still overlay={site.hero.fromMockup ? <ChipLabel /> : undefined} />
+        <SceneArt still />
       </motion.div>
-    </motion.div>,
+    </motion.div>
+    {/* Devin's head keeps breaking out of the top of the frame as it grows */}
+    <motion.div
+      className="fixed z-[71] [container-type:inline-size]"
+      initial={{ left: from.left, top: from.top, width: from.width, height: from.height }}
+      animate={{ left: end.left, top: end.top, width: end.width, height: end.height }}
+      transition={transition}
+      aria-hidden="true"
+    >
+      <PopOut />
+    </motion.div>
+    </>,
     document.body
   );
 };

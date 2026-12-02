@@ -38,10 +38,6 @@ export const site = {
     "The living portfolio of Devin Baldwin — creative technologist and WebXR developer working across spatial computing, AI, interactive media, and immersive learning.",
 
   logo: "https://res.cloudinary.com/dmcv3bbe0/image/upload/v1747817993/Final_logo_t7jlt2.png",
-  portrait:
-    "https://res.cloudinary.com/dmcv3bbe0/image/upload/v1747817807/devpic_wznqnr.jpg",
-  portraitAlt:
-    "https://res.cloudinary.com/dmcv3bbe0/image/upload/v1764046484/IMG_8042_akyok5.jpg",
 
   /**
    * Homepage hero plate. This is finished artwork — the portrait is in full
@@ -50,24 +46,35 @@ export const site = {
    * INTERIM: cut from the design mockup at 1006×589, so it is soft on large
    * and high-density screens. Replace with the original high-resolution file.
    */
+  /**
+   * Homepage hero plate: the final artwork, framed to match the design mockup
+   * (the central 89% of the original, cut at 1455 × 852 — no upscaling).
+   * Finished art — a full-colour portrait over a duotone space plate — so it
+   * renders as-is, with no filter.
+   */
   hero: {
     src: "/images/hero-plate.webp",
     alt: "Devin Baldwin, smiling, set against a halftone illustration of Earth with an orbiting moon",
     /**
-     * True while the art is the crop cut from the design mockup. That crop has
-     * three things painted into it that a clean original won't: the register
-     * marks, the "Meet Devin" chip, and a wedge of paper (with the edge of the
-     * headline) left of the angled crop. While true, the page keeps that wedge
-     * clipped even in the full-screen realm and keeps a live chip over the
-     * painted one. Set to false when the original artwork goes in.
-     */
-    fromMockup: true,
-    /**
-     * When set, the scene animates each layer independently: the moon orbits
-     * the ring, Earth drifts, and the portrait breathes and sways. Until then
-     * the flat art moves gently as one piece.
+     * When set, the homepage scene animates each layer independently. Needs a
+     * background plate with Devin and the moon removed (not yet made).
      */
     layers: null as HeroLayers | null,
+    /**
+     * Devin cut out of the *full* original artwork (1635 × 962), which has
+     * more head above the panel's top edge than the panel itself shows. It
+     * sits on its own layer so the head breaks out of the frame, as in the
+     * mockup; also used for the pull-back into About.
+     */
+    portrait: "/images/hero-portrait.webp",
+    /** Where that full original sits relative to the panel art, as fractions of the panel. */
+    portraitFrame: { left: -139 / 1455, top: -36 / 852, width: 1635 / 1455, height: 962 / 852 },
+    /**
+     * Devin's face in the hero art, as fractions of the art: centre x, ear-line
+     * y, and ear-to-ear width. Measured from the cutout's silhouette; the
+     * pull-back uses it to land the full-body face exactly on this one.
+     */
+    face: { x: 0.5107, y: 0.3345, w: 0.2859 },
   },
 
   email: "hello@thedevincicode.com",
@@ -190,6 +197,27 @@ export const stories = [
  * Everything here is real content: no invented stats or ratings.
  */
 export const about = {
+  /**
+   * Devin full-body, cut out of the studio photo (transparent PNG → webp).
+   * `face` is measured the same way as `site.hero.face`, as fractions of this image.
+   */
+  figure: {
+    src: "/images/devin-fullbody.webp",
+    alt: "Devin Baldwin, full length, floating in space",
+    aspect: 1024 / 1536,
+    face: { x: 0.4937, y: 0.0983, w: 0.1494 },
+  },
+  /**
+   * The space Devin floats in. Until a clean plate exists (the hero art with
+   * Devin and the moon removed), the world is assembled from pieces of the
+   * hero art: its blue, the Earth's horizon and the moon.
+   */
+  world: {
+    color: "#05326b",
+    earth: "/images/world-earth.webp",
+    earthAspect: 720 / 290,
+    moon: "/images/world-moon.webp",
+  },
   class: "Creative technologist",
   guild: "Devinci Global",
   bio: [

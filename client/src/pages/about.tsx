@@ -4,8 +4,8 @@ import { motion } from "framer-motion";
 import * as Tabs from "@radix-ui/react-tabs";
 import { ArrowUpRight, X } from "lucide-react";
 import Seo from "@/components/common/Seo";
-import PlateScene from "@/components/hero/PlateScene";
-import { ChipLabel, chipClass } from "@/components/hero/Chip";
+import AboutWorld from "@/components/about/AboutWorld";
+import { chipClass } from "@/components/hero/Chip";
 import { realmEntry } from "@/components/hero/plate";
 import { cn } from "@/lib/utils";
 import { about, collaborators, site, socials, speakingPhotos, talks } from "@/content/site";
@@ -58,7 +58,8 @@ const AboutPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const delay = fromHero ? 0.1 : 0.45;
+  // After the pull-back has mostly settled when arriving through Meet Devin
+  const delay = fromHero ? 1.55 : 0.45;
 
   return (
     <div className="fixed inset-0 z-[60]">
@@ -69,8 +70,7 @@ const AboutPage = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
-        {/* The chip only needs to be here to cover the one painted into the mockup crop */}
-        <PlateScene variant="realm" overlay={site.hero.fromMockup ? <ChipLabel /> : undefined} />
+        <AboutWorld fromHero={fromHero} />
       </motion.div>
 
       {/* Way back out */}
@@ -78,7 +78,8 @@ const AboutPage = () => {
         className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-[var(--gutter)] pt-[var(--gutter)]"
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay }}
+        // The way out shows early, even while the pull-back is still playing
+        transition={{ duration: 0.5, delay: fromHero ? 0.5 : 0.45 }}
       >
         <Link href="/" aria-label="The Devinci Code — home" className={cn(chipClass, "px-4 py-2")}>
           <span className="wordmark text-3xl">TDC</span>
@@ -94,7 +95,7 @@ const AboutPage = () => {
       {/* Character profile */}
       <motion.section
         aria-label="About Devin"
-        className="absolute bottom-[var(--gutter)] left-[var(--gutter)] right-[var(--gutter)] flex max-h-[64dvh] max-w-[560px] flex-col bg-paper text-ink shadow-[8px_8px_0_0_#121216] md:top-[calc(var(--gutter)+76px)] md:max-h-none"
+        className="absolute bottom-[var(--gutter)] left-[var(--gutter)] right-[var(--gutter)] flex max-h-[56dvh] max-w-[560px] flex-col bg-paper text-ink shadow-[8px_8px_0_0_#121216] md:top-[calc(var(--gutter)+76px)] md:max-h-none"
         initial={{ opacity: 0, x: -28 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.7, delay: delay + 0.1, ease: [0.22, 1, 0.36, 1] }}
@@ -104,7 +105,11 @@ const AboutPage = () => {
             Character profile
           </p>
           <h1 className="poster text-[clamp(2.2rem,6vw,4.4rem)]">{site.person}</h1>
-          <dl className="mt-3 text-sm md:mt-4 md:text-base">
+          {/* Phones: one compact line. Wider screens: the full stat rows. */}
+          <p className="mt-2 text-sm font-semibold text-ink/70 md:hidden">
+            {about.class} · {about.guild}
+          </p>
+          <dl className="mt-4 hidden text-base md:block">
             <Stat label="Class" value={about.class} />
             <Stat label="Guild" value={about.guild} />
           </dl>

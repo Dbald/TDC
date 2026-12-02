@@ -234,3 +234,19 @@
   --u: min(1vw, 17px);
   --gutter: max(16px, calc(1.82 * var(--u)));
 }
+
+/*
+ * The About world's ground: a faint halftone dot screen and a vignette over
+ * the art's blue, so the assembled scene shares the printed texture of the
+ * hero art it was cut from.
+ */
+.world-ground::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at center, rgba(243, 227, 200, 0.07) 0.9px, transparent 1.2px),
+    radial-gradient(120% 90% at 60% 40%, transparent 55%, rgba(0, 10, 30, 0.45) 100%);
+  background-size: 4px 4px, 100% 100%;
+}

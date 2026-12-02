@@ -1,5 +1,6 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import {
+  animate,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -8,7 +9,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { site } from "@/content/site";
-import { ART_RATIO, CLIP_SKEW, MOON_SIZE, ORBIT_KEYFRAMES, realmBox } from "./plate";
+import { ART_RATIO, CLIP_SKEW, MOON_SIZE, ORBIT_KEYFRAMES } from "./plate";
 
 /** Pointer position across the window, eased, in the range -1..1. */
 function usePointerParallax(enabled: boolean) {
@@ -35,6 +36,29 @@ function useDepth(v: MotionValue<number>, depth: number) {
   return useTransform(v, (n) => `${n * depth}%`);
 }
 
+/**
+ * The slow breathing scale, as one shared value: the panel art and the
+ * pop-out portrait both read it, so they stay registered pixel for pixel.
+ * Still (the expand snapshot) holds at exactly 1.
+ */
+function useBreath(still: boolean, reduce: boolean) {
+  const scale = useMotionValue(still ? 1 : 1.02);
+  useEffect(() => {
+    if (still || reduce) {
+      scale.set(still ? 1 : 1.02);
+      return;
+    }
+    const controls = animate(scale, [1.02, 1.036], {
+      duration: 7,
+      repeat: Infinity,
+      repeatType: "mirror",
+      ease: "easeInOut",
+    });
+    return () => controls.stop();
+  }, [still, reduce, scale]);
+  return scale;
+}
+
 const loop = (duration: number) => ({
   duration,
   repeat: Infinity,
@@ -42,15 +66,23 @@ const loop = (duration: number) => ({
   ease: "easeInOut" as const,
 });
 
-/** The art itself, in art coordinates. `overlay` is positioned on the art. */
-export function SceneArt({ overlay, still }: { overlay?: ReactNode; still?: boolean }) {
-  const reduce = useReducedMotion() || still;
-  const { px, py } = usePointerParallax(!reduce);
+/** Breathing pivots near the base of the portrait, so the head moves most. */
+const BREATH_ORIGIN = "55% 100%";
+
+type ArtProps = {
+  still?: boolean;
+  /** Shared motion from the parent, so sibling layers move as one. */
+  motionValues?: { x: MotionValue<string>; y: MotionValue<string>; scale: MotionValue<number> };
+};
+
+/** The panel art, in art coordinates (fills its box). */
+export function SceneArt({ still, motionValues }: ArtProps) {
+  const reduce = useReducedMotion() || !!still;
+  const own = useOwnMotion(!!still);
+  const mv = motionValues ?? own;
   const layers = site.hero.layers;
 
-  // Depths for the flat art and for each layer
-  const flatX = useDepth(px, 0.5);
-  const flatY = useDepth(py, 0.5);
+  const { px, py } = usePointerParallax(!reduce && !!layers);
   const bgX = useDepth(px, 0.7);
   const bgY = useDepth(py, 0.7);
   const moonX = useDepth(px, 1.2);
@@ -59,36 +91,22 @@ export function SceneArt({ overlay, still }: { overlay?: ReactNode; still?: bool
   const figY = useDepth(py, -0.8);
 
   if (!layers) {
-    // Flat interim art: the whole plate breathes slowly as one piece, overlay
-    // included, so the live chip stays exactly over the painted one.
     return (
-      <motion.div className="absolute inset-0" style={{ x: flatX, y: flatY }}>
-        <motion.div
-          className="absolute inset-0"
-          style={{ transformOrigin: "55% 100%" }}
-          initial={{ scale: 1.02 }}
-          animate={reduce ? { scale: 1.02 } : { scale: [1.02, 1.036] }}
-          transition={reduce ? { duration: 0 } : loop(7)}
-        >
-          <img
-            src={site.hero.src}
-            alt={site.hero.alt}
-            className="absolute inset-0 h-full w-full object-cover"
-            // The mockup crop carries a paper wedge left of the angled edge;
-            // keep it clipped even when the frame itself straightens out
-            style={site.hero.fromMockup ? { clipPath: CLIP_SKEW } : undefined}
-            fetchPriority="high"
-            draggable={false}
-          />
-          {overlay}
-        </motion.div>
+      <motion.div className="absolute inset-0" style={{ x: mv.x, y: mv.y }}>
+        <motion.img
+          src={site.hero.src}
+          alt={site.hero.alt}
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ scale: mv.scale, transformOrigin: BREATH_ORIGIN }}
+          fetchPriority="high"
+          draggable={false}
+        />
       </motion.div>
     );
   }
 
   return (
     <div className="absolute inset-0" role="img" aria-label={site.hero.alt}>
-      {/* Space plate — Earth drifts in a slow rotation */}
       <motion.div className="absolute inset-0" style={{ x: bgX, y: bgY }}>
         <motion.img
           src={layers.background}
@@ -100,8 +118,6 @@ export function SceneArt({ overlay, still }: { overlay?: ReactNode; still?: bool
           draggable={false}
         />
       </motion.div>
-
-      {/* Moon on its orbit — passes behind the portrait */}
       <motion.div className="absolute inset-0" style={{ x: moonX, y: moonY }}>
         <motion.img
           src={layers.moon}
@@ -109,81 +125,92 @@ export function SceneArt({ overlay, still }: { overlay?: ReactNode; still?: bool
           className="absolute -translate-x-1/2 -translate-y-1/2"
           style={{ width: MOON_SIZE }}
           initial={{ left: ORBIT_KEYFRAMES.left[0], top: ORBIT_KEYFRAMES.top[0] }}
-          animate={
-            reduce
-              ? undefined
-              : { left: ORBIT_KEYFRAMES.left, top: ORBIT_KEYFRAMES.top, scale: ORBIT_KEYFRAMES.scale }
-          }
+          animate={reduce ? undefined : { left: ORBIT_KEYFRAMES.left, top: ORBIT_KEYFRAMES.top, scale: ORBIT_KEYFRAMES.scale }}
           transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
           draggable={false}
         />
       </motion.div>
-
-      {/* Devin — breathing, a slow sway, and a little lift, on offset rhythms */}
       <motion.div className="absolute inset-0" style={{ x: figX, y: figY }}>
         <motion.img
           src={layers.portrait}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
           style={{ transformOrigin: "50% 100%" }}
-          animate={
-            reduce
-              ? undefined
-              : { scale: [1, 1.013], rotate: [-0.35, 0.35], y: ["0%", "-0.5%"] }
-          }
+          animate={reduce ? undefined : { scale: [1, 1.013], rotate: [-0.35, 0.35], y: ["0%", "-0.5%"] }}
           transition={{ scale: loop(4.6), rotate: loop(9.5), y: loop(6.8) }}
           draggable={false}
         />
       </motion.div>
+    </div>
+  );
+}
 
-      {overlay}
+/** Pointer parallax + breathing for one scene, shared by its layers. */
+function useOwnMotion(still: boolean) {
+  const reduce = useReducedMotion() || still;
+  const { px, py } = usePointerParallax(!reduce);
+  const x = useDepth(px, 0.5);
+  const y = useDepth(py, 0.5);
+  const scale = useBreath(still, !!useReducedMotion());
+  return { x, y, scale };
+}
+
+/** Where the full-original cutout sits, in % of the panel box. */
+const FRAME = site.hero.portraitFrame;
+export const POPOUT_STYLE = {
+  left: `${FRAME.left * 100}%`,
+  top: `${FRAME.top * 100}%`,
+  width: `${FRAME.width * 100}%`,
+  height: `${FRAME.height * 100}%`,
+};
+
+/**
+ * Devin on his own layer above the panel: registered exactly over the
+ * portrait in the art, clipped at the panel's bottom edge only, so his head
+ * rises out through the top of the frame.
+ */
+export function PopOut({ motionValues }: { motionValues?: ArtProps["motionValues"] }) {
+  return (
+    <div
+      className="pointer-events-none absolute inset-0"
+      // Unbounded above and to the sides; cut at the panel's bottom edge
+      style={{ clipPath: "polygon(-50% -50%, 150% -50%, 150% 100%, -50% 100%)" }}
+      aria-hidden="true"
+    >
+      <motion.div className="absolute inset-0" style={motionValues ? { x: motionValues.x, y: motionValues.y } : undefined}>
+        <motion.div
+          className="absolute inset-0"
+          style={motionValues ? { scale: motionValues.scale, transformOrigin: BREATH_ORIGIN } : undefined}
+        >
+          <img src={site.hero.portrait} alt="" className="absolute max-w-none" style={POPOUT_STYLE} draggable={false} />
+        </motion.div>
+      </motion.div>
     </div>
   );
 }
 
 type PlateSceneProps = {
-  variant: "inline" | "realm";
+  /** Chip and register marks, positioned on the panel. */
   overlay?: ReactNode;
-  /** Render without motion (used for the snapshot during the expand). */
-  still?: boolean;
 };
 
 /**
- * The hero scene. `inline` is the angled plate on the homepage; `realm` is
- * the same scene covering the viewport after "Meet Devin".
+ * The hero scene on the homepage: the angled panel, Devin breaking out of its
+ * top edge, and the chip and marks above both.
  */
-const PlateScene = ({ variant, overlay, still }: PlateSceneProps) => {
-  if (variant === "inline") {
-    return (
-      <div
-        className="relative w-full overflow-hidden bg-deep [container-type:inline-size]"
-        style={{ aspectRatio: `${ART_RATIO}`, clipPath: CLIP_SKEW }}
-      >
-        <SceneArt overlay={overlay} still={still} />
-      </div>
-    );
-  }
-
-  return <RealmStage overlay={overlay} still={still} />;
-};
-
-/** The realm: the art placed by `realmBox`, kept in step with the viewport. */
-function RealmStage({ overlay, still }: { overlay?: ReactNode; still?: boolean }) {
-  const [box, setBox] = useState(() => realmBox(window.innerWidth, window.innerHeight));
-
-  useEffect(() => {
-    const onResize = () => setBox(realmBox(window.innerWidth, window.innerHeight));
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
+const PlateScene = ({ overlay }: PlateSceneProps) => {
+  const mv = useOwnMotion(false);
+  const layered = !!site.hero.layers;
 
   return (
-    <div className="fixed inset-0 overflow-hidden bg-deep">
-      <div className="absolute [container-type:inline-size]" style={box}>
-        <SceneArt overlay={overlay} still={still} />
+    <div className="relative w-full [container-type:inline-size]" style={{ aspectRatio: `${ART_RATIO}` }}>
+      <div className="absolute inset-0 overflow-hidden bg-deep" style={{ clipPath: CLIP_SKEW }}>
+        <SceneArt motionValues={mv} />
       </div>
+      {!layered && <PopOut motionValues={mv} />}
+      {overlay}
     </div>
   );
-}
+};
 
 export default PlateScene;
