@@ -23,7 +23,27 @@ const BuildingPage = () => (
       <div className="space-y-4">
         {currentBuilds.map((build, i) => (
           <Reveal key={build.slug} delay={i * 0.05}>
-            <article className="surface p-7 md:p-9">
+            <article
+              className={
+                build.concept
+                  ? "surface overflow-hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+                  : "surface overflow-hidden"
+              }
+            >
+              {build.concept && (
+                <figure className="relative">
+                  <img
+                    src={build.concept.src}
+                    alt={build.concept.alt}
+                    loading="lazy"
+                    className="aspect-[4/3] h-full w-full object-cover"
+                  />
+                  <figcaption className="absolute left-4 top-4 rounded-full bg-black/70 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-white/80 backdrop-blur-sm">
+                    Concept art
+                  </figcaption>
+                </figure>
+              )}
+              <div className="p-7 md:p-9">
               <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
                 <div className="max-w-2xl">
                   <h2 className="font-heading text-2xl font-bold mb-3">
@@ -71,6 +91,7 @@ const BuildingPage = () => (
                   ))}
                 </div>
               )}
+              </div>
             </article>
           </Reveal>
         ))}

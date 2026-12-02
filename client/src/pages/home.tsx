@@ -4,6 +4,7 @@ import Seo from "@/components/common/Seo";
 import Reveal from "@/components/common/Reveal";
 import StoryCard from "@/components/common/StoryCard";
 import { Crosshair, Dots } from "@/components/common/Marks";
+import TdcObject from "@/components/common/TdcObject";
 import Hero from "@/components/sections/Hero";
 import Stories from "@/components/sections/Stories";
 import { featuredProjects } from "@/content/projects";
@@ -132,6 +133,19 @@ const HomePage = () => (
           {currentBuilds.slice(0, 4).map((build, i) => (
             <Reveal key={build.slug} delay={i * 0.05}>
               <article className="border-t-2 border-ink pt-4">
+                {build.concept && (
+                  <figure className="relative mb-4">
+                    <img
+                      src={build.concept.src}
+                      alt={build.concept.alt}
+                      loading="lazy"
+                      className="aspect-[16/9] w-full object-cover"
+                    />
+                    <figcaption className="absolute left-3 top-3 bg-paper px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-ink">
+                      Concept art
+                    </figcaption>
+                  </figure>
+                )}
                 <p className="mb-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-flag">
                   {build.stage}
                 </p>
@@ -155,6 +169,12 @@ const HomePage = () => (
             <Dots className="pointer-events-none absolute left-6 top-6 text-flag" />
 
             <div className="relative mx-auto max-w-3xl text-center">
+              {/* Drag to turn it */}
+              <TdcObject
+                src="/models/tdc.glb"
+                label="A 3D TDC monogram in cream with a red-orange edge, slowly turning"
+                className="mx-auto -mt-4 mb-2 h-[200px] w-full max-w-[420px] md:h-[260px]"
+              />
               <h2 className="poster text-[clamp(2.2rem,6.5vw,4.5rem)] text-paper">
                 Have something
                 <br />

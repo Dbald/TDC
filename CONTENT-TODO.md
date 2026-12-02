@@ -103,9 +103,15 @@ full-body photo. Both were cut out locally, at no Higgsfield cost.
 
 - [ ] **Hero layers, for the orbiting moon.** The pop-out portrait and the
       moon are already cut out. The one missing piece is a clean background
-      plate: the hero art with Devin and the moon painted out. With it, set
-      `site.hero.layers` and the moon orbits on its own on the homepage too.
-      (Higgsfield: about 2 credits for the plate.)
+      plate: the hero art with Devin and the moon painted out (Higgsfield,
+      about 2 credits). It needs the original artwork uploaded to Higgsfield,
+      which the coding session's safety check would not do on its own, so
+      upload it yourself (higgsfield.ai, or the upload widget) and share the
+      media ID. Then set `site.hero.layers` and the moon orbits on the
+      homepage too.
+- [ ] **Concept art captions.** Each Currently Building entry now shows
+      generated concept art, labelled as such. Swap any for a real screenshot
+      once that project has one.
 - [ ] **"Dive into Ocean Explorer".** The third story card uses the mockup's
       fish illustration and links to `/work` as a placeholder. Confirm what
       Ocean Explorer is, where it should link, and the image to use.
@@ -114,16 +120,11 @@ full-body photo. Both were cut out locally, at no Higgsfield cost.
       `oaklandca.gov`. That's fragile and leaks a referrer to those domains on
       every page view. Commit copies under `public/logos/` instead.
 
-## 7. One decision for you: the Three.js hero canvas
+## 7. One decision for you: the old Three.js hero canvas
 
 `client/src/components/canvas/HeroCanvas.tsx` — the particle field behind the
-old dark hero — is **no longer referenced by anything**. The paper design puts
-a duotone portrait plate where it used to sit.
+old dark hero — is still unreferenced. Three.js itself is back in use (for the
+3D TDC mark), but lazy-loaded, so it no longer weighs on the main bundle.
 
-Dropping it tree-shook Three.js out of the bundle entirely: client JS went from
-**1,082 kB to 617 kB** (gzip 315 kB → 198 kB). The file is still in the repo and
-`three` / `@types/three` are still in `package.json`, so nothing is lost.
-
-- [ ] Decide: bring the canvas back somewhere (it would re-add ~465 kB), or
-      delete `HeroCanvas.tsx`, `client/src/assets/city.glb` and the `three`
-      dependencies and keep the smaller bundle.
+- [ ] Decide: delete `HeroCanvas.tsx` and `client/src/assets/city.glb`
+      (21 MB, never rendered), or bring the canvas back somewhere.

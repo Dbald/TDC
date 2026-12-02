@@ -121,6 +121,18 @@ stray fragments removed.
 | `devin-fullbody.webp` | Devin cut out of the studio photo, for About |
 | `world-earth.webp`, `world-moon.webp` | Earth's horizon and the moon, lifted from the art |
 | `story-ocean.webp` | Interim art for the Ocean Explorer card |
+| `building/*.webp` | Concept art for Currently Building (Higgsfield), always captioned "Concept art" |
+| `../models/tdc.glb` | The 3D TDC mark (Higgsfield image → mesh, 9.3k triangles; textures shrunk to 1024px webp, 7.1 MB → 691 KB) |
+
+### The 3D TDC mark
+
+`client/src/components/common/TdcObject.tsx` renders `public/models/tdc.glb`
+in the homepage's "Have something to build?" panel. Three.js is imported only
+when the panel nears the viewport, so it is a separate chunk that most
+visitors never download until they scroll there. It turns slowly, can be
+dragged, holds still under reduced motion, pauses off-screen, and disposes
+everything on unmount. The mesh was generated from a single front view, so
+its back is the generator's guess.
 
 ## Tech stack
 

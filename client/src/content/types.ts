@@ -85,6 +85,11 @@ export type CurrentBuild = {
   summary: string;
   /** Honest statement of where it actually stands right now. */
   progress?: string;
+  /**
+   * Concept art for the idea. Always shown labelled as concept art, so it is
+   * never mistaken for a screenshot of something that already exists.
+   */
+  concept?: { src: string; alt: string };
   tech?: string[];
   links?: Link[];
 };
