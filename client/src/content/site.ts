@@ -9,8 +9,6 @@ export type HeroLayers = {
   background: string;
   /** The moon on its own, square, transparent around it. */
   moon: string;
-  /** Devin cut out, transparent everywhere else. */
-  portrait: string;
 };
 
 /**
@@ -56,10 +54,16 @@ export const site = {
     src: "/images/hero-plate.webp",
     alt: "Devin Baldwin, smiling, set against a halftone illustration of Earth with an orbiting moon",
     /**
-     * When set, the homepage scene animates each layer independently. Needs a
-     * background plate with Devin and the moon removed (not yet made).
+     * When set, the homepage scene animates each layer independently: the
+     * moon orbits the painted ring and the background drifts, with Devin on
+     * the pop-out layer above. Set to null for the flat, breathing art.
      */
-    layers: null as HeroLayers | null,
+    layers: {
+      // Higgsfield edit of the art with Devin and the moon removed, mapped
+      // back onto the panel's 1455 × 852 canvas
+      background: "/images/hero-background.webp",
+      moon: "/images/world-moon.webp",
+    } as HeroLayers | null,
     /**
      * Devin cut out of the *full* original artwork (1635 × 962), which has
      * more head above the panel's top edge than the panel itself shows. It
@@ -214,9 +218,25 @@ export const about = {
    */
   world: {
     color: "#05326b",
-    earth: "/images/world-earth.webp",
-    earthAspect: 720 / 290,
-    moon: "/images/world-moon.webp",
+    /** The space Devin floats in (Higgsfield, in the hero art's print style). */
+    plate: "/images/about-world.webp",
+  },
+  /**
+   * The video version of Meet Devin (Higgsfield), for landscape screens. The
+   * transition runs from the hero art to Devin floating full length; the idle
+   * loop starts and ends on that same frame, so the hand-off is seamless.
+   * Set to null to fall back to the code pull-back everywhere.
+   */
+  video: {
+    transition: "/video/meet-devin.mp4",
+    idle: "/video/about-idle.mp4",
+    startPoster: "/video/meet-start.webp",
+    endPoster: "/video/meet-end.webp",
+  } as null | {
+    transition: string;
+    idle: string;
+    startPoster: string;
+    endPoster: string;
   },
   class: "Creative technologist",
   guild: "Devinci Global",

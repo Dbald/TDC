@@ -81,52 +81,7 @@ const AboutWorld = ({ fromHero }: Props) => {
     const end = figureRect(vw, vh);
     const face1 = { x: end.left + ff.x * end.width, y: end.top + ff.y * end.height };
 
-    // Ring around the floating figure, tilted like the one in the art
-    // Ring around the floating figure, sized to the open space on its right so
-    // it stays on screen there and runs on behind the panel to the left
-    const cx = end.left + end.width / 2;
-    const ring = {
-      cx,
-      cy: end.top + end.height * 0.3,
-      rx: Math.min((vw - cx) * 0.9, end.height * 0.78),
-      tilt: -11,
-    };
-    const ry = ring.rx * 0.2;
-
-    // Moon orbit along the ring
-    const steps = 72;
-    // Start on the visible upper-right of the ring
-    const t0 = -1.0;
-    const left: number[] = [];
-    const top: number[] = [];
-    const scale: number[] = [];
-    const tr = (ring.tilt * Math.PI) / 180;
-    for (let i = 0; i <= steps; i++) {
-      const t = t0 + (i / steps) * Math.PI * 2;
-      const x = ring.rx * Math.cos(t);
-      const y = ry * Math.sin(t);
-      left.push(ring.cx + x * Math.cos(tr) - y * Math.sin(tr));
-      top.push(ring.cy + x * Math.sin(tr) + y * Math.cos(tr));
-      scale.push(0.88 + 0.14 * Math.sin(t));
-    }
-
-    // Wide screens: the horizon sits bottom-right, under the floating figure.
-    // The image is mirrored there so its cut edge (the art's frame) lies
-    // against the screen edge and the planet's soft limb faces the panel.
-    const earth: Rect & { mirror: boolean } =
-      vw >= 768
-        ? (() => {
-            const width = Math.max(vw * 0.66, 760);
-            const height = width / about.world.earthAspect;
-            return { left: vw - width, top: vh - height * 0.92, width, height, mirror: true };
-          })()
-        : (() => {
-            const width = vw * 1.6;
-            const height = width / about.world.earthAspect;
-            return { left: -vw * 0.3, top: end.top + end.height * 0.62, width, height, mirror: false };
-          })();
-
-    return { fig0W, face0, face1, end, ring: { ...ring, ry }, orbit: { left, top, scale }, moonSize: end.height * 0.12, earth };
+    return { fig0W, face0, face1, end };
   }, [vw, vh]);
 
   // Figure width zooms on a log scale (reads as a dolly); the face travels with it
@@ -166,67 +121,18 @@ const AboutWorld = ({ fromHero }: Props) => {
   const loop = (duration: number) => ({ duration, repeat: Infinity, repeatType: "mirror" as const, ease: "easeInOut" as const });
 
   return (
-    <div className="world-ground fixed inset-0 overflow-hidden" style={{ backgroundColor: about.world.color }}>
-      {/* Space: Earth's horizon, the ring and the orbiting moon */}
+    <div className="fixed inset-0 overflow-hidden" style={{ backgroundColor: about.world.color }}>
+      {/* The world: one plate, drifting very slowly so the scene never sits dead still */}
       <motion.div className="absolute inset-0" style={{ opacity: worldOpacity }} aria-hidden="true">
         <motion.img
-          src={about.world.earth}
+          src={about.world.plate}
           alt=""
-          className="absolute max-w-none"
-          style={{
-            left: geo.earth.left, top: geo.earth.top, width: geo.earth.width, height: geo.earth.height,
-            scaleX: geo.earth.mirror ? -1 : 1,
-            // The crop's top edge is open sky: fade it so no rectangle shows
-            maskImage: "linear-gradient(to bottom, transparent, #000 38%)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 38%)",
-          }}
-          animate={reduce ? undefined : { x: [0, -12] }}
-          transition={loop(26)}
-          draggable={false}
-        />
-
-        <svg className="absolute inset-0 h-full w-full" aria-hidden="true">
-          <g transform={`rotate(${geo.ring.tilt} ${geo.ring.cx} ${geo.ring.cy})`}>
-            {/* A band of halftone dots, as in the art: a wide sparse row and a tight one */}
-            <motion.ellipse
-              cx={geo.ring.cx}
-              cy={geo.ring.cy}
-              rx={geo.ring.rx}
-              ry={geo.ring.ry}
-              fill="none"
-              stroke="#f3e3c8"
-              strokeOpacity={0.55}
-              strokeWidth={4}
-              strokeLinecap="round"
-              strokeDasharray="0.1 9"
-              animate={reduce ? undefined : { strokeDashoffset: [0, -180] }}
-              transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-            />
-            <motion.ellipse
-              cx={geo.ring.cx}
-              cy={geo.ring.cy}
-              rx={geo.ring.rx * 0.97}
-              ry={geo.ring.ry * 0.9}
-              fill="none"
-              stroke="#f3e3c8"
-              strokeOpacity={0.8}
-              strokeWidth={2.4}
-              strokeLinecap="round"
-              strokeDasharray="0.1 5"
-              animate={reduce ? undefined : { strokeDashoffset: [0, -120] }}
-              transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
-            />
-          </g>
-        </svg>
-
-        <motion.img
-          src={about.world.moon}
-          alt=""
-          className="absolute max-w-none -translate-x-1/2 -translate-y-1/2"
-          style={{ width: geo.moonSize, height: geo.moonSize }}
-          initial={{ left: geo.orbit.left[0], top: geo.orbit.top[0] }}
-          animate={reduce ? undefined : { left: geo.orbit.left, top: geo.orbit.top, scale: geo.orbit.scale }}
-          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+          className="absolute inset-0 h-full w-full object-cover"
+          // Phones: keep Earth (lower left of the plate) in view
+          style={{ objectPosition: vw >= 768 ? "50% 50%" : "22% 70%" }}
+          initial={{ scale: 1.04 }}
+          animate={reduce ? undefined : { scale: [1.04, 1.09], x: ["0%", "-1.2%"] }}
+          transition={loop(30)}
           draggable={false}
         />
       </motion.div>

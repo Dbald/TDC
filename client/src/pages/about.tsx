@@ -5,8 +5,9 @@ import * as Tabs from "@radix-ui/react-tabs";
 import { ArrowUpRight, X } from "lucide-react";
 import Seo from "@/components/common/Seo";
 import AboutWorld from "@/components/about/AboutWorld";
+import AboutVideo from "@/components/about/AboutVideo";
 import { chipClass } from "@/components/hero/Chip";
-import { realmEntry } from "@/components/hero/plate";
+import { prefersRealmVideo, realmEntry } from "@/components/hero/plate";
 import { cn } from "@/lib/utils";
 import { about, collaborators, site, socials, speakingPhotos, talks } from "@/content/site";
 import { featuredProjects } from "@/content/projects";
@@ -58,8 +59,12 @@ const AboutPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // After the pull-back has mostly settled when arriving through Meet Devin
-  const delay = fromHero ? 1.55 : 0.45;
+  // Decided once per visit, so a resize mid-transition can't swap renderers
+  const [useVideo] = useState(() => prefersRealmVideo(!!about.video));
+
+  // The profile arrives as the arrival settles: near the end of the 4s video,
+  // or once the code pull-back has mostly finished
+  const delay = fromHero ? (useVideo ? 3.1 : 1.55) : 0.45;
 
   return (
     <div className="fixed inset-0 z-[60]">
@@ -70,7 +75,7 @@ const AboutPage = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
-        <AboutWorld fromHero={fromHero} />
+        {useVideo ? <AboutVideo fromHero={fromHero} /> : <AboutWorld fromHero={fromHero} />}
       </motion.div>
 
       {/* Way back out */}

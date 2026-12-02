@@ -88,25 +88,30 @@ Each face was matched against crops of the mockup, not picked by eye:
 
 `client/src/components/hero/`:
 
-- `plate.ts` — every measurement taken from the mockup: the angled crop, chip
-  and register-mark positions, the moon's orbit, and `realmBox`, where the art
-  lands when it fills the screen.
-- `PlateScene.tsx` — the homepage panel. The art breathes slowly; Devin sits
-  on a separate layer (`PopOut`), cut out of the full original and registered
-  over the art, clipped only at the panel's bottom edge so his head breaks
-  out through the top. With `site.hero.layers` set, the moon orbits and Earth
-  drifts too.
+- `plate.ts` — every measurement taken from the art: the angled crop, chip and
+  register-mark positions, the moon's orbit (a least-squares fit to the ring
+  painted in the art), and the boxes the expand ends on — `realmBox` for the
+  code path, `videoArtBox` to land exactly on the video's first frame.
+- `PlateScene.tsx` — the homepage panel, in layers: a clean background (the
+  art with Devin and the moon removed) drifting slowly, the moon orbiting
+  along the painted ring, and Devin on his own pop-out layer above, breathing
+  and swaying, his head breaking out through the top of the frame.
 - `RealmExpand.tsx` — "Meet Devin": the panel grows to fill the screen, its
-  angled edge straightening, with the pop-out layer riding along.
+  angled edge straightening.
 
-`client/src/components/about/AboutWorld.tsx` — About. When arriving through
-Meet Devin, the camera pulls back: the full-body figure is scaled so its face
-sits exactly on the close-up's face, then both shrink together while
-cross-fading, so it reads as one person and a camera pulling away. Devin then
-floats in space with a ring and an orbiting moon, beside the character-profile
-panel. The face positions (`site.hero.face`, `about.figure.face`) were
-measured from the cutouts' silhouettes. All motion stops under
-`prefers-reduced-motion`.
+About (`client/src/pages/about.tsx`) has two renderers, chosen once per visit:
+
+- **Video** (`components/about/AboutVideo.tsx`) — landscape screens without
+  reduced motion. The transition video pulls back from the close-up to Devin
+  floating full length; the idle loop starts and ends on that same frame and
+  takes over underneath. Short cross-fades hide the small differences at each
+  hand-off. The transition is prefetched when someone hovers Meet Devin.
+- **Code** (`components/about/AboutWorld.tsx`) — phones (a 16:9 frame would crop
+  Devin out of a tall screen) and reduced motion. The full-body cutout is
+  scaled face-to-face with the close-up and pulled back in code, then floats
+  in front of the same world plate.
+
+Setting `about.video` to `null` in `site.ts` sends everyone down the code path.
 
 ### Images
 
@@ -119,7 +124,12 @@ stray fragments removed.
 | `hero-plate.webp` | The original art, framed as in the mockup (central 89%) |
 | `hero-portrait.webp` | Devin cut out of the full original, for the pop-out |
 | `devin-fullbody.webp` | Devin cut out of the studio photo, for About |
-| `world-earth.webp`, `world-moon.webp` | Earth's horizon and the moon, lifted from the art |
+| `hero-background.webp` | The hero art with Devin and the moon removed (Higgsfield edit), on the panel's canvas |
+| `world-moon.webp` | The moon, lifted from the art, for the orbit layer |
+| `about-world.webp` | The space Devin floats in on About (Higgsfield) |
+| `../video/meet-devin.mp4` | Meet Devin transition, 4s 1080p H.264 (Higgsfield, re-encoded from HEVC) |
+| `../video/about-idle.mp4` | About idle loop, 6s 720p, seamless (Higgsfield) |
+| `../video/meet-*.webp` | Posters: the videos' exact first and last frames |
 | `story-ocean.webp` | Interim art for the Ocean Explorer card |
 | `building/*.webp` | Concept art for Currently Building (Higgsfield), always captioned "Concept art" |
 | `../models/tdc.glb` | The 3D TDC mark (Higgsfield image → mesh, 9.3k triangles; textures shrunk to 1024px webp, 7.1 MB → 691 KB) |

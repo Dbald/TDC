@@ -5,6 +5,7 @@ import { Crosshair, Dots, Plus } from "@/components/common/Marks";
 import PlateScene from "@/components/hero/PlateScene";
 import RealmExpand from "@/components/hero/RealmExpand";
 import { chipClass } from "@/components/hero/Chip";
+import { warmRealmVideo } from "@/components/about/AboutVideo";
 import { CHIP, MARKS, realmEntry } from "@/components/hero/plate";
 import { cn } from "@/lib/utils";
 import { site } from "@/content/site";
@@ -54,6 +55,8 @@ const Hero = () => {
       <a
         href="/about"
         onClick={enterRealm}
+        onPointerEnter={warmRealmVideo}
+        onFocus={warmRealmVideo}
         className={cn(
           "absolute text-[2.75cqw] transition-colors duration-200 hover:bg-ink hover:text-paper",
           chipClass

@@ -98,17 +98,12 @@ forward, since I could not verify it. Add it back if it's accurate.
 
 ## 6. Artwork for the paper redesign
 
-Done: the hero uses your original artwork, and the About page uses your
-full-body photo. Both were cut out locally, at no Higgsfield cost.
+Done: the hero uses your original artwork, with the moon orbiting on its own
+layer; Meet Devin plays a pull-back video into About, where you float in a
+generated world on an idle loop. The videos' first and last frames are your
+real photos; the motion between them is AI-generated, and the mid-move frames
+are slightly smoother than your photo (softer skin, a thinner goatee).
 
-- [ ] **Hero layers, for the orbiting moon.** The pop-out portrait and the
-      moon are already cut out. The one missing piece is a clean background
-      plate: the hero art with Devin and the moon painted out (Higgsfield,
-      about 2 credits). It needs the original artwork uploaded to Higgsfield,
-      which the coding session's safety check would not do on its own, so
-      upload it yourself (higgsfield.ai, or the upload widget) and share the
-      media ID. Then set `site.hero.layers` and the moon orbits on the
-      homepage too.
 - [ ] **Concept art captions.** Each Currently Building entry now shows
       generated concept art, labelled as such. Swap any for a real screenshot
       once that project has one.

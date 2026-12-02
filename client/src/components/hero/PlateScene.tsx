@@ -87,8 +87,6 @@ export function SceneArt({ still, motionValues }: ArtProps) {
   const bgY = useDepth(py, 0.7);
   const moonX = useDepth(px, 1.2);
   const moonY = useDepth(py, 1.2);
-  const figX = useDepth(px, -1.4);
-  const figY = useDepth(py, -0.8);
 
   if (!layers) {
     return (
@@ -122,22 +120,22 @@ export function SceneArt({ still, motionValues }: ArtProps) {
         <motion.img
           src={layers.moon}
           alt=""
-          className="absolute -translate-x-1/2 -translate-y-1/2"
-          style={{ width: MOON_SIZE }}
-          initial={{ left: ORBIT_KEYFRAMES.left[0], top: ORBIT_KEYFRAMES.top[0] }}
-          animate={reduce ? undefined : { left: ORBIT_KEYFRAMES.left, top: ORBIT_KEYFRAMES.top, scale: ORBIT_KEYFRAMES.scale }}
-          transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
-          draggable={false}
-        />
-      </motion.div>
-      <motion.div className="absolute inset-0" style={{ x: figX, y: figY }}>
-        <motion.img
-          src={layers.portrait}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-          style={{ transformOrigin: "50% 100%" }}
-          animate={reduce ? undefined : { scale: [1, 1.013], rotate: [-0.35, 0.35], y: ["0%", "-0.5%"] }}
-          transition={{ scale: loop(4.6), rotate: loop(9.5), y: loop(6.8) }}
+          className="absolute"
+          // Centred with Framer's own x/y: a Tailwind translate class would be
+          // overwritten by the transform Framer writes for the scale animation
+          style={{ width: MOON_SIZE, x: "-50%", y: "-50%" }}
+          // In the expand snapshot the moon sits at its home on the ring (where
+          // the video starts), so it dissolves in there rather than jumping
+          // from wherever its orbit had reached
+          initial={{ left: ORBIT_KEYFRAMES.left[0], top: ORBIT_KEYFRAMES.top[0], opacity: still ? 0 : 1 }}
+          animate={
+            still
+              ? { opacity: 1 }
+              : reduce
+                ? undefined
+                : { left: ORBIT_KEYFRAMES.left, top: ORBIT_KEYFRAMES.top, scale: ORBIT_KEYFRAMES.scale }
+          }
+          transition={still ? { duration: 0.7 } : { duration: 70, repeat: Infinity, ease: "linear" }}
           draggable={false}
         />
       </motion.div>
@@ -169,7 +167,7 @@ export const POPOUT_STYLE = {
  * portrait in the art, clipped at the panel's bottom edge only, so his head
  * rises out through the top of the frame.
  */
-export function PopOut({ motionValues }: { motionValues?: ArtProps["motionValues"] }) {
+export function PopOut({ motionValues, sway }: { motionValues?: ArtProps["motionValues"]; sway?: boolean }) {
   return (
     <div
       className="pointer-events-none absolute inset-0"
@@ -182,7 +180,16 @@ export function PopOut({ motionValues }: { motionValues?: ArtProps["motionValues
           className="absolute inset-0"
           style={motionValues ? { scale: motionValues.scale, transformOrigin: BREATH_ORIGIN } : undefined}
         >
-          <img src={site.hero.portrait} alt="" className="absolute max-w-none" style={POPOUT_STYLE} draggable={false} />
+          <motion.img
+            src={site.hero.portrait}
+            alt=""
+            className="absolute max-w-none"
+            style={{ ...POPOUT_STYLE, transformOrigin: "50% 100%" }}
+            // Organic motion of his own, on rhythms offset from the breath
+            animate={sway ? { rotate: [-0.45, 0.45], y: ["0%", "-0.6%"] } : undefined}
+            transition={{ rotate: loop(8.5), y: loop(5.8) }}
+            draggable={false}
+          />
         </motion.div>
       </motion.div>
     </div>
@@ -201,13 +208,14 @@ type PlateSceneProps = {
 const PlateScene = ({ overlay }: PlateSceneProps) => {
   const mv = useOwnMotion(false);
   const layered = !!site.hero.layers;
+  const reduce = !!useReducedMotion();
 
   return (
     <div className="relative w-full [container-type:inline-size]" style={{ aspectRatio: `${ART_RATIO}` }}>
       <div className="absolute inset-0 overflow-hidden bg-deep" style={{ clipPath: CLIP_SKEW }}>
         <SceneArt motionValues={mv} />
       </div>
-      {!layered && <PopOut motionValues={mv} />}
+      <PopOut motionValues={mv} sway={layered && !reduce} />
       {overlay}
     </div>
   );

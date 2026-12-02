@@ -53,8 +53,10 @@ export function realmBox(vw: number, vh: number) {
  * ellipse around Devin's head. Starts where the moon sits in the art so the
  * layered version begins exactly like the flat one.
  */
-const ORBIT = { cx: 560, cy: 200, rx: 470, ry: 125, tilt: (-14 * Math.PI) / 180 };
-const MOON_HOME = { x: 833, y: 160 };
+// Least-squares fit to points on the ring painted in the hero art (1006 × 589 units)
+const ORBIT = { cx: 300.8, cy: 202.3, rx: 708.5, ry: 87.6, tilt: (-11.61 * Math.PI) / 180 };
+// Where the moon sits in the art, measured from the clean plate edit
+const MOON_HOME = { x: 846, y: 151 };
 
 function orbitPoint(t: number) {
   const { cx, cy, rx, ry, tilt } = ORBIT;
@@ -95,7 +97,42 @@ export const ORBIT_KEYFRAMES = (() => {
 })();
 
 /** Moon diameter as a fraction of the art width. */
-export const MOON_SIZE = "10.3%";
+// The moon in the art is 184px across on the 1455px panel
+export const MOON_SIZE = "12.6%";
 
 /** Set just before navigating so About knows it was entered via the expand. */
 export const realmEntry = { fromHero: false };
+
+/*
+ * The Meet Devin videos are 16:9. Their first frame is the hero art's full
+ * width with a strip trimmed top and bottom: it starts 17px down the
+ * 1455 × 852 panel and is 818px tall. These fractions map the video back onto
+ * the art, so the expand can end exactly where the video begins.
+ */
+export const VIDEO_ASPECT = 16 / 9;
+const VIDEO_ART_TOP = 17 / 852;
+
+/** The box a 16:9 video takes when it covers the viewport. */
+export function videoCoverBox(vw: number, vh: number) {
+  const width = Math.max(vw, vh * VIDEO_ASPECT);
+  const height = width / VIDEO_ASPECT;
+  return { width, height, left: (vw - width) / 2, top: (vh - height) / 2 };
+}
+
+/** Where the hero art must sit so it lines up with the video's first frame. */
+export function videoArtBox(vw: number, vh: number) {
+  const v = videoCoverBox(vw, vh);
+  const height = v.width / ART_RATIO;
+  return { width: v.width, height, left: v.left, top: v.top - VIDEO_ART_TOP * height };
+}
+
+/**
+ * Whether the video version of Meet Devin plays here: landscape-ish screens
+ * only (on a tall phone a 16:9 frame would crop Devin out), and never with
+ * reduced motion. Elsewhere the code pull-back runs instead.
+ */
+export function prefersRealmVideo(hasVideo: boolean) {
+  if (!hasVideo || typeof window === "undefined") return false;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return !reduce && window.innerWidth >= 768 && window.innerWidth / window.innerHeight >= 1.2;
+}

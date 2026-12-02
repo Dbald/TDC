@@ -1,7 +1,8 @@
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { PopOut, SceneArt } from "./PlateScene";
-import { CLIP_FULL, CLIP_SKEW, realmBox } from "./plate";
+import { about } from "@/content/site";
+import { CLIP_FULL, CLIP_SKEW, prefersRealmVideo, realmBox, videoArtBox } from "./plate";
 
 const EASE = [0.65, 0, 0.35, 1] as const;
 const DURATION = 0.95;
@@ -14,7 +15,9 @@ const DURATION = 0.95;
 const RealmExpand = ({ from, onDone }: { from: DOMRect; onDone: () => void }) => {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  const end = realmBox(vw, vh);
+  // End exactly where the next view begins: the video's first frame on
+  // landscape screens, the code pull-back's first frame elsewhere
+  const end = prefersRealmVideo(!!about.video) ? videoArtBox(vw, vh) : realmBox(vw, vh);
   const transition = { duration: DURATION, ease: EASE };
 
   return createPortal(
