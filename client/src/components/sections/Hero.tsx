@@ -74,6 +74,8 @@ const Hero = () => {
         <div className="grid gap-[6vw] lg:grid-cols-[31.9%_68.1%] lg:gap-0">
           {/* Masthead */}
           <motion.div
+            // Pushed off the page by the panel's edge when Meet Devin opens
+            data-push="side"
             className="relative z-10 flex flex-col justify-between lg:pb-[calc(0.78*var(--u))] lg:pt-[calc(1.89*var(--u))]"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -108,7 +110,7 @@ const Hero = () => {
         </div>
 
         {/* Ink rule closing the masthead, 17px below the plate */}
-        <div className="mt-[6vw] h-[2px] w-full bg-ink lg:mt-[calc(1.1*var(--u))]" />
+        <div data-push="down" className="mt-[6vw] h-[2px] w-full bg-ink lg:mt-[calc(1.1*var(--u))]" />
       </div>
 
       {expandFrom && (

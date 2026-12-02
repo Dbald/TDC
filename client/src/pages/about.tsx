@@ -17,7 +17,7 @@ const TABS = [
   { id: "skills", label: "Skills" },
   { id: "quests", label: "Quests" },
   { id: "allies", label: "Allies" },
-  { id: "achievements", label: "Achievements" },
+  { id: "talks", label: "Talks" },
 ] as const;
 
 /** One stat row in the profile header: label on the left, value on the right. */
@@ -192,7 +192,7 @@ const AboutPage = () => {
               </ul>
             </Tabs.Content>
 
-            <Tabs.Content value="achievements" className="space-y-5 focus:outline-none">
+            <Tabs.Content value="talks" className="space-y-5 focus:outline-none">
               <ul className="space-y-4">
                 {talks.map((t) => (
                   <li key={t.title}>

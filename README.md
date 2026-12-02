@@ -96,8 +96,14 @@ Each face was matched against crops of the mockup, not picked by eye:
   art with Devin and the moon removed) drifting slowly, the moon orbiting
   along the painted ring, and Devin on his own pop-out layer above, breathing
   and swaying, his head breaking out through the top of the frame.
-- `RealmExpand.tsx` — "Meet Devin": the panel grows to fill the screen, its
-  angled edge straightening.
+- `RealmExpand.tsx` — "Meet Devin": Devin pushes the page out of his way. The
+  panel's angled left edge shoves the paper column off the left and
+  straightens; he dips and the bottom edge drives everything below off the
+  bottom; he springs up and the top edge drives the header off the top. Page
+  elements move with the edge that touches them (`data-push` marks them), and
+  the world grows only as much as the opening frame needs, so no gap shows.
+  It ends exactly on the frame About starts on. Where the layout stacks
+  (phones), the headline sits above the panel and goes up with the header.
 
 About (`client/src/pages/about.tsx`) has two renderers, chosen once per visit:
 
