@@ -27,7 +27,7 @@ export const currentBuilds: CurrentBuild[] = [
     slug: "immersive-education-tools",
     concept: { src: "/images/building/education-tools.webp", alt: "Concept art: a classroom desk with a tablet projecting the solar system and a molecule model into the air" },
     title: "Immersive Education Tools",
-    stage: "Prototyping",
+    stage: "Piloting",
     summary:
       "Small, sharp tools for educators who want to teach in three dimensions without a headset lab or an engineering team.",
     tech: ["WebXR", "React"],
