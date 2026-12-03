@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Plus as PlusIcon } from "lucide-react";
 import Seo from "@/components/common/Seo";
@@ -13,7 +13,24 @@ import { cn } from "@/lib/utils";
 
 const WorkWithMePage = () => {
   // One service open at a time; the first starts open so the list reads as expandable
-  const [open, setOpen] = useState<string | null>(services[0]?.slug ?? null);
+  // A link like /work-with-me#workshops opens that service instead
+  const [open, setOpen] = useState<string | null>(() => {
+    const fromHash = window.location.hash.slice(1);
+    return services.some((s) => s.slug === fromHash) ? fromHash : (services[0]?.slug ?? null);
+  });
+
+  useEffect(() => {
+    const slug = window.location.hash.slice(1);
+    if (!services.some((s) => s.slug === slug)) return;
+    // After the header has settled, bring that row up under the masthead
+    const t = window.setTimeout(() => {
+      // offsetTop ignores the rows' fade-in offset, which would land 24px short
+      let y = 0;
+      for (let n = document.getElementById(slug); n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
+      window.scrollTo({ top: y - 84, behavior: "smooth" });
+    }, 450);
+    return () => window.clearTimeout(t);
+  }, []);
 
   const toggle = (slug: string) => {
     feedback(open === slug ? "close" : "open");
@@ -43,7 +60,7 @@ const WorkWithMePage = () => {
             const panelId = `service-${service.slug}`;
             return (
               <Reveal key={service.slug} delay={Math.min(i, 6) * 0.04}>
-                <li className="border-t-[3px] border-ink">
+                <li id={service.slug} className="border-t-[3px] border-ink">
                   <button
                     type="button"
                     onClick={() => toggle(service.slug)}

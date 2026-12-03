@@ -115,9 +115,11 @@ outfits.
 - [ ] **Concept art captions.** Each Currently Building entry now shows
       generated concept art, labelled as such. Swap any for a real screenshot
       once that project has one.
-- [ ] **"Dive into Ocean Explorer".** The third story card uses the mockup's
-      fish illustration and links to `/work` as a placeholder. Confirm what
-      Ocean Explorer is, where it should link, and the image to use.
+- [ ] **The three cards under the hero** (`stories` in `site.ts`). Classroom
+      opens Workshops on Work With Me, AWE plays your talk short in place,
+      Ocean Explorer opens oceanexp.netlify.app. Still to do: a real Ocean
+      Explorer screenshot for its card (it uses the mockup's fish art), and
+      rename "On stage at AWE" if that short isn't from AWE.
 - [ ] **Self-host the collaborator logos.** `collaborators` in `site.ts`
       hotlinks logos from `awexr.com`, `logodix.com`, `mbusa.com` and
       `oaklandca.gov`. That's fragile and leaks a referrer to those domains on

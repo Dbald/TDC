@@ -184,23 +184,38 @@ export const homeSections = {
   collaborators: false,
 };
 
-export const stories = [
+/**
+ * The three photographs under the hero: Teach, Speak, Build. Each goes to an
+ * exact spot. `href` is a page (a #hash opens that spot), `video` plays a
+ * YouTube video in place, `external` opens another site in a new tab.
+ */
+export type Story = {
+  title: string;
+  src: string;
+  alt: string;
+  href?: string;
+  video?: string;
+  external?: boolean;
+};
+
+export const stories: Story[] = [
   {
     title: "Inside my classroom",
-    href: "/about",
+    // Opens Work With Me on the Workshops service
+    href: "/work-with-me#workshops",
     src: "https://res.cloudinary.com/dmcv3bbe0/image/upload/v1764037636/me_teaching_jvzwlb.jpg",
     alt: "Devin helping students during a hands-on session",
   },
   {
     title: "On stage at AWE",
-    href: "/about",
+    video: "https://www.youtube.com/shorts/WJCSvQzYHF0",
     src: "https://res.cloudinary.com/dmcv3bbe0/image/upload/v1764038523/View_recent_photos.jpeg_lnmda0.png",
     alt: "Devin speaking on a panel at AWE 2025",
   },
   {
     title: "Dive into Ocean Explorer",
-    // TODO: confirm what Ocean Explorer is and where this should link
-    href: "/work",
+    href: "https://oceanexp.netlify.app",
+    external: true,
     src: "/images/story-ocean.webp",
     alt: "Illustration of a yellow butterflyfish swimming over a coral reef",
   },

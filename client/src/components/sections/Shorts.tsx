@@ -4,13 +4,7 @@ import { Play } from "lucide-react";
 import { Crosshair } from "@/components/common/Marks";
 import { feedback } from "@/lib/feedback";
 import type { CodeEntry } from "@/content/types";
-
-/** A YouTube ID from a shorts, watch or embed URL, or a bare ID. */
-function toId(input: string) {
-  const s = input.trim();
-  const m = s.match(/(?:v=|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{6,})/) || s.match(/^([A-Za-z0-9_-]{6,})$/);
-  return m ? m[1] : s;
-}
+import { youtubeEmbed, youtubeId as toId } from "@/lib/youtube";
 
 /**
  * One short, as a printed 9:16 card. Nothing from YouTube loads until the
@@ -39,7 +33,7 @@ const Short = ({ entry, index }: { entry: CodeEntry; index: number }) => {
         {playing ? (
           <iframe
             className="absolute inset-0 h-full w-full"
-            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=${id}`}
+            src={youtubeEmbed(id)}
             title={entry.title}
             allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen
