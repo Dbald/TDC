@@ -53,8 +53,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ✅ create transporter BEFORE any route uses it
   const transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
-    port: 587,                // 465 or 587
-    secure: false,    // true for 465, false for 587
+    port: Number(process.env.SMTP_PORT) || 587,
+    secure: Number(process.env.SMTP_PORT) === 465, // 465 is TLS from the start; 587 upgrades
     auth: { user: process.env.SMTP_USER!, pass: process.env.SMTP_PASS! },
   connectionTimeout: 15000,   // 15s
   greetingTimeout: 10000,     // 10s
@@ -161,7 +161,14 @@ app.post("/api/subscribe", async (req, res) => {
   // CONTACT – unchanged, now uses the transporter defined above
   app.post("/api/contact", async (req, res) => {
     try {
+      // Honeypot: a field people never see. Bots fill it; pretend it worked.
+      if (typeof req.body?.company === "string" && req.body.company.trim() !== "") {
+        return res.status(201).json({ message: "Message sent successfully" });
+      }
       const validData = insertContactSchema.parse(req.body);
+      // Visitor text goes into an HTML email: escape it so it can't inject markup
+      const esc = (v: string) =>
+        v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
       const contact = await storage.createContact(validData);
 
       const subjectMap: Record<string, string> = {
@@ -175,11 +182,11 @@ app.post("/api/subscribe", async (req, res) => {
 
       const html = `
         <h2>${subjectLabel}</h2>
-        <p><strong>Name:</strong> ${validData.name}</p>
-        <p><strong>Email:</strong> ${validData.email}</p>
-        <p><strong>Subject:</strong> ${validData.subject}</p>
+        <p><strong>Name:</strong> ${esc(validData.name)}</p>
+        <p><strong>Email:</strong> ${esc(validData.email)}</p>
+        <p><strong>Subject:</strong> ${esc(validData.subject)}</p>
         <p><strong>Message:</strong></p>
-        <p>${validData.message.replace(/\n/g, "<br/>")}</p>
+        <p>${esc(validData.message).replace(/\n/g, "<br/>")}</p>
       `;
 
       try {

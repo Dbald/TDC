@@ -53,7 +53,8 @@ const ContactForm = () => {
     setIsSubmitting(true);
 
     try {
-      await apiRequest("POST", "/api/contact", formData);
+      const company = (e.currentTarget as HTMLFormElement).elements.namedItem("company") as HTMLInputElement | null;
+      await apiRequest("POST", "/api/contact", { ...formData, company: company?.value ?? "" });
       feedback("success");
       setSent(true);
       window.setTimeout(() => setSent(false), 2600);
@@ -86,6 +87,16 @@ const ContactForm = () => {
           Sent!
         </span>
       )}
+      {/* Honeypot for bots: hidden from people and screen readers */}
+      <input
+        type="text"
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 opacity-0"
+      />
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="label mb-2 block text-[11px] text-ink/60">
