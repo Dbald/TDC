@@ -54,7 +54,12 @@ const ContactForm = () => {
 
     try {
       const company = (e.currentTarget as HTMLFormElement).elements.namedItem("company") as HTMLInputElement | null;
-      await apiRequest("POST", "/api/contact", { ...formData, company: company?.value ?? "" });
+      const res = await apiRequest("POST", "/api/contact", { ...formData, company: company?.value ?? "" });
+      // A static host answers unknown paths with the homepage and a 200; only
+      // the API's JSON reply counts as sent
+      if (!res.headers.get("content-type")?.includes("application/json")) {
+        throw new Error("The contact API did not answer");
+      }
       feedback("success");
       setSent(true);
       window.setTimeout(() => setSent(false), 2600);
