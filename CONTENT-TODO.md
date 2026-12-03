@@ -15,6 +15,16 @@ Each project currently has a title, client, year, category, summary, and tech.
 The narrative fields are empty. Until a project has at least one of them, its
 detail page shows the summary and tech only (the layout collapses to suit).
 
+**Hidden for now.** `showWork = false` in `site.ts` takes Work out of the
+menus, the footer and About's Quests tab; `homeSections` hides Selected Work
+and the logo row on the homepage. The pages still exist at their URLs. When the
+projects are ready, set `showWork` and `homeSections.selectedWork` to `true`.
+
+**Photos matter most.** No project has an image yet, so every Work card and
+project page shows a blue halftone plate with its category. The first `image`
+in `media` becomes the card photo and the project page's cover, so one strong
+image per project changes the Work page more than anything else here.
+
 For each project add:
 
 | Field | What it is |
@@ -95,3 +105,36 @@ forward, since I could not verify it. Add it back if it's accurate.
       domain differs. This drives canonical tags and OG URLs.
 - [ ] Talk titles in `talks` — two of the three are new suggestions, not talks
       you have confirmed giving.
+
+## 6. Artwork for the paper redesign
+
+Done: the hero uses your original artwork, with the moon orbiting on its own
+layer; Meet Devin pushes the page aside and dissolves into a generated world,
+where you load in as an illustrated character you can switch between four
+outfits.
+
+- [ ] **Character names.** The four Devins are called The Founder, The
+      Builder, The Teacher and The Speaker (`about.devins` in `site.ts`).
+      Rename them freely.
+
+- [ ] **Concept art captions.** Each Currently Building entry now shows
+      generated concept art, labelled as such. Swap any for a real screenshot
+      once that project has one.
+- [ ] **The three cards under the hero** (`stories` in `site.ts`). Classroom
+      opens Workshops on Work With Me, AWE plays your talk short in place,
+      Ocean Explorer opens oceanexp.netlify.app. Still to do: a real Ocean
+      Explorer screenshot for its card (it uses the mockup's fish art), and
+      rename "On stage at AWE" if that short isn't from AWE.
+- [ ] **Self-host the collaborator logos.** `collaborators` in `site.ts`
+      hotlinks logos from `awexr.com`, `logodix.com`, `mbusa.com` and
+      `oaklandca.gov`. That's fragile and leaks a referrer to those domains on
+      every page view. Commit copies under `public/logos/` instead.
+
+## 7. One decision for you: the old Three.js hero canvas
+
+`client/src/components/canvas/HeroCanvas.tsx` — the particle field behind the
+old dark hero — is still unreferenced. Three.js itself is back in use (for the
+3D TDC mark), but lazy-loaded, so it no longer weighs on the main bundle.
+
+- [ ] Decide: delete `HeroCanvas.tsx` and `client/src/assets/city.glb`
+      (21 MB, never rendered), or bring the canvas back somewhere.

@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ScrollToTop from "@/components/common/ScrollToTop";
+import FeedbackLayer from "@/components/feedback/FeedbackLayer";
 import HomePage from "@/pages/home";
 import WorkPage from "@/pages/work";
 import ProjectPage from "@/pages/project";
@@ -30,19 +31,27 @@ function Router() {
   );
 }
 
+/** The whole site is printed on the same paper. */
+function Shell() {
+  return (
+    <div className="theme-paper flex min-h-screen flex-col">
+      <Header />
+      <main className="flex-grow">
+        <Router />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
         <ScrollToTop />
-        <div className="flex flex-col min-h-screen bg-black text-white">
-          <Header />
-          <main className="flex-grow">
-            <Router />
-          </main>
-          <Footer />
-        </div>
+        <FeedbackLayer />
+        <Shell />
       </TooltipProvider>
     </QueryClientProvider>
   );

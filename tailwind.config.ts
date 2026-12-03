@@ -7,8 +7,17 @@ export default {
     extend: {
       // Matches the families loaded in client/index.html
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        heading: ["Space Grotesk", "Inter", "ui-sans-serif", "sans-serif"],
+        sans: ["Fira Sans", "ui-sans-serif", "system-ui", "sans-serif"],
+        // Paper design. Each family was matched against crops of the mockup.
+        // Display: Archivo Black narrowed with the wdth axis (see .poster).
+        display: ["Archivo", "Arial Black", "sans-serif"],
+        // Nav, tagline and body copy
+        humanist: ["Fira Sans", "ui-sans-serif", "system-ui", "sans-serif"],
+        // Hero tagline — wider than Fira; matches the mockup's line length
+        tagline: ["Noto Sans", "ui-sans-serif", "system-ui", "sans-serif"],
+        // Story-card captions — wider and rounder than Fira
+        caption: ["Montserrat", "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ["Fira Sans", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       borderRadius: {
@@ -17,6 +26,13 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        // Sampled from the design mockup
+        paper: "#F8E0C8",
+        "paper-deep": "#EFD3B6",
+        ink: "#121216",
+        flag: "#F1401C",
+        deep: "#003068",
+
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {
