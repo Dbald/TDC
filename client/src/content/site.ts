@@ -85,13 +85,22 @@ export const site = {
   calendly: "https://calendly.com/itsdevinci/meeting",
 } as const;
 
-export const nav: Link[] = [
+/**
+ * The Work section (the Work page, project pages, About's Quests tab) is
+ * hidden until the projects are updated with screenshots. The pages still
+ * exist at their URLs; nothing on the site links to them while this is false.
+ */
+export const showWork = false;
+
+const allNav: Link[] = [
   { label: "Work", href: "/work" },
   { label: "The Code", href: "/the-code" },
   { label: "Currently Building", href: "/building" },
   { label: "About", href: "/about" },
   { label: "Work With Me", href: "/work-with-me" },
 ];
+
+export const nav = allNav.filter((item) => showWork || item.href !== "/work");
 
 export const socials: Link[] = [
   { label: "YouTube", href: "https://www.youtube.com/@thedevincicode" },

@@ -11,7 +11,7 @@ import { realmEntry } from "@/components/hero/plate";
 import { cn } from "@/lib/utils";
 import { feedback } from "@/lib/feedback";
 import SoundToggle from "@/components/feedback/SoundToggle";
-import { about, collaborators, site, socials, speakingPhotos, talks } from "@/content/site";
+import { about, collaborators, showWork, site, socials, speakingPhotos, talks } from "@/content/site";
 import { featuredProjects } from "@/content/projects";
 
 const TABS = [
@@ -21,6 +21,9 @@ const TABS = [
   { id: "allies", label: "Allies" },
   { id: "talks", label: "Talks" },
 ] as const;
+
+// Quests lists the projects, so it hides along with the Work section
+const VISIBLE_TABS = TABS.filter((t) => showWork || t.id !== "quests");
 
 /** One stat row in the profile header: label on the left, value on the right. */
 const Stat = ({ label, value }: { label: string; value: string }) => (
@@ -131,7 +134,7 @@ const AboutPage = () => {
             aria-label="Profile sections"
             className="mt-3 flex shrink-0 gap-1 overflow-x-auto border-b-2 border-ink px-5 md:mt-4 md:px-8"
           >
-            {TABS.map((t) => (
+            {VISIBLE_TABS.map((t) => (
               <Tabs.Trigger
                 key={t.id}
                 data-sfx="none"
@@ -169,6 +172,7 @@ const AboutPage = () => {
               </ul>
             </Tabs.Content>
 
+            {showWork && (
             <Tabs.Content value="quests" className="focus:outline-none">
               <ul className="divide-y divide-ink/15">
                 {featuredProjects.map((p) => (
@@ -187,6 +191,7 @@ const AboutPage = () => {
                 Full quest log
               </Link>
             </Tabs.Content>
+            )}
 
             <Tabs.Content value="allies" className="focus:outline-none">
               <ul className="space-y-2">

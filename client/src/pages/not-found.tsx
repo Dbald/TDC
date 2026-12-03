@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import Seo from "@/components/common/Seo";
+import { showWork } from "@/content/site";
 import PosterTitle from "@/components/common/PosterTitle";
 import { Crosshair, Dots } from "@/components/common/Marks";
 
@@ -33,8 +34,8 @@ export default function NotFound() {
           <Link href="/" className="press border-2 border-ink bg-flag px-7 py-4 font-bold text-paper hover:bg-ink">
             Back to the front page
           </Link>
-          <Link href="/work" className="press border-2 border-ink bg-paper px-7 py-4 font-bold text-ink hover:bg-ink hover:text-paper">
-            See the work
+          <Link href={showWork ? "/work" : "/building"} className="press border-2 border-ink bg-paper px-7 py-4 font-bold text-ink hover:bg-ink hover:text-paper">
+            {showWork ? "See the work" : "See what I'm building"}
           </Link>
         </div>
       </div>

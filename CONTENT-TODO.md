@@ -15,6 +15,11 @@ Each project currently has a title, client, year, category, summary, and tech.
 The narrative fields are empty. Until a project has at least one of them, its
 detail page shows the summary and tech only (the layout collapses to suit).
 
+**Hidden for now.** `showWork = false` in `site.ts` takes Work out of the
+menus, the footer and About's Quests tab; `homeSections` hides Selected Work
+and the logo row on the homepage. The pages still exist at their URLs. When the
+projects are ready, set `showWork` and `homeSections.selectedWork` to `true`.
+
 **Photos matter most.** No project has an image yet, so every Work card and
 project page shows a blue halftone plate with its category. The first `image`
 in `media` becomes the card photo and the project page's cover, so one strong
