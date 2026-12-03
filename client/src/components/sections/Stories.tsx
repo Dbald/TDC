@@ -13,7 +13,7 @@ const Stories = () => (
                 src={story.src}
                 alt={story.alt}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
+                className="h-full w-full object-cover transition-transform [transition-duration:900ms] ease-out group-hover:scale-[1.04]"
               />
             </div>
             <h2 className="mt-[2.5vw] font-caption font-extrabold leading-tight text-ink transition-colors duration-200 group-hover:text-flag text-[6vw] md:mt-[calc(0.8*var(--u))] md:text-[calc(2.15*var(--u))]">

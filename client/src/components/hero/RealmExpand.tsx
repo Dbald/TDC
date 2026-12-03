@@ -4,6 +4,7 @@ import { animate, cubicBezier, motion, useMotionValue } from "framer-motion";
 import { PopOut, SceneArt } from "./PlateScene";
 import { site } from "@/content/site";
 import { realmBox } from "./plate";
+import { feedback, feedbackAt, routeSound } from "@/lib/feedback";
 
 /*
  * "Meet Devin" — Devin pushes the page out of his way.
@@ -79,6 +80,13 @@ const RealmExpand = ({ from, onDone }: { from: DOMRect; onDone: () => void }) =>
 
   useEffect(() => {
     const pushed = collectPushed(from);
+
+    // Sound: one long push, and a thud as each edge lands
+    feedback("whoosh");
+    routeSound.quietNext = true; // About brings its own arrival sound
+    const cancelThuds = [PHASE.side, PHASE.down, PHASE.up].map(([, end]) =>
+      feedbackAt("thud", end * DURATION - 0.04)
+    );
     const F = { l: from.left, t: from.top, r: from.right, b: from.bottom };
 
     const controls = animate(0, 1, {
@@ -156,6 +164,7 @@ const RealmExpand = ({ from, onDone }: { from: DOMRect; onDone: () => void }) =>
 
     return () => {
       controls.stop();
+      cancelThuds.forEach((c) => c());
       // The header and footer outlive the homepage: put them back
       for (const { el } of pushed) el.style.transform = "";
     };

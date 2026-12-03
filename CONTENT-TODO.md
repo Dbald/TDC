@@ -15,6 +15,11 @@ Each project currently has a title, client, year, category, summary, and tech.
 The narrative fields are empty. Until a project has at least one of them, its
 detail page shows the summary and tech only (the layout collapses to suit).
 
+**Photos matter most.** No project has an image yet, so every Work card and
+project page shows a blue halftone plate with its category. The first `image`
+in `media` becomes the card photo and the project page's cover, so one strong
+image per project changes the Work page more than anything else here.
+
 For each project add:
 
 | Field | What it is |

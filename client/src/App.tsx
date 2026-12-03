@@ -6,7 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ScrollToTop from "@/components/common/ScrollToTop";
-import { useIsPaper } from "@/hooks/use-theme-route";
+import FeedbackLayer from "@/components/feedback/FeedbackLayer";
 import HomePage from "@/pages/home";
 import WorkPage from "@/pages/work";
 import ProjectPage from "@/pages/project";
@@ -31,21 +31,10 @@ function Router() {
   );
 }
 
-/**
- * Routes converted to the paper design get `.theme-paper`; the rest keep the
- * dark theme until they are converted too.
- */
+/** The whole site is printed on the same paper. */
 function Shell() {
-  const paper = useIsPaper();
-
   return (
-    <div
-      className={
-        paper
-          ? "theme-paper flex min-h-screen flex-col"
-          : "flex min-h-screen flex-col bg-black text-white"
-      }
-    >
+    <div className="theme-paper flex min-h-screen flex-col">
       <Header />
       <main className="flex-grow">
         <Router />
@@ -61,6 +50,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <ScrollToTop />
+        <FeedbackLayer />
         <Shell />
       </TooltipProvider>
     </QueryClientProvider>

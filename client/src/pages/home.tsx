@@ -1,7 +1,7 @@
 import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
 import Seo from "@/components/common/Seo";
 import Reveal from "@/components/common/Reveal";
+import Masthead from "@/components/common/Masthead";
 import StoryCard from "@/components/common/StoryCard";
 import { Crosshair, Dots } from "@/components/common/Marks";
 import TdcObject from "@/components/common/TdcObject";
@@ -11,33 +11,6 @@ import { featuredProjects } from "@/content/projects";
 import { featuredCode } from "@/content/code";
 import { currentBuilds } from "@/content/building";
 import { collaborators, site } from "@/content/site";
-
-/** Poster-type section heading with an optional index link. */
-const Masthead = ({
-  title,
-  href,
-  linkLabel,
-}: {
-  title: string;
-  href?: string;
-  linkLabel?: string;
-}) => (
-  <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-    <h2 className="poster text-[clamp(2.2rem,6vw,4rem)] text-ink">{title}</h2>
-    {href && linkLabel && (
-      <Link
-        href={href}
-        className="group inline-flex items-center gap-2 pb-1 text-base font-bold text-ink transition-colors hover:text-flag"
-      >
-        {linkLabel}
-        <ArrowRight
-          className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-          aria-hidden="true"
-        />
-      </Link>
-    )}
-  </div>
-);
 
 const HomePage = () => (
   <>
@@ -188,7 +161,7 @@ const HomePage = () => (
               <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
                 <Link
                   href="/work-with-me"
-                  className="inline-flex items-center justify-center bg-flag px-8 py-4 text-base font-bold text-paper transition-colors duration-200 hover:bg-paper hover:text-ink"
+                  className="press press-light inline-flex items-center justify-center bg-flag px-8 py-4 text-base font-bold text-paper hover:bg-paper hover:text-ink"
                 >
                   See services
                 </Link>
@@ -196,7 +169,7 @@ const HomePage = () => (
                   href={site.calendly}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center border-2 border-paper/40 px-8 py-4 text-base font-bold text-paper transition-colors duration-200 hover:border-paper hover:bg-paper hover:text-ink"
+                  className="press press-light inline-flex items-center justify-center border-2 border-paper bg-deep px-8 py-4 text-base font-bold text-paper hover:bg-paper hover:text-ink"
                 >
                   Book a call
                 </a>

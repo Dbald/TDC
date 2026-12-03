@@ -48,14 +48,36 @@ See **[CONTENT-TODO.md](./CONTENT-TODO.md)** for what still needs your input.
 
 ## Design system — the paper direction
 
-The site is mid-rollout from the previous dark/neon theme to a print-inspired
-"paper" direction. **The homepage and About are converted; the other pages
-still use the dark theme.**
+Every page is printed on the same "paper": the print-inspired direction from
+the mockup. The shadcn/ui tokens in `client/src/index.css` are set to the same
+palette, so selects, dialogs and toasts match too.
 
-Which routes get which theme is controlled in one place:
-`client/src/hooks/use-theme-route.ts`. Add a route to `PAPER_ROUTES` as it is
-converted. `Header` and `Footer` read that hook and render the matching
-variant, so the site stays coherent while the rollout is in progress.
+Shared pieces, so new pages come out in the house style:
+
+- `PageHeader`: issue number ("No. 01"), a poster title that sets itself word
+  by word (`PosterTitle`), a heavy ink rule, then the statement and lede.
+- `Masthead`: poster section headings, with an optional index link.
+- `StoryCard`: photo (or a halftone plate until there is one) with a caption;
+  `detailed` adds category, year and summary.
+- `Tag`, `Section`, `Reveal`, and the register marks in `Marks.tsx`.
+- `.press` / `.press-light`: printed buttons on a hard shadow that press flat
+  into the page when clicked. `.label`: the small mono label.
+
+### Sound and haptics
+
+`client/src/lib/feedback.ts` synthesizes every sound with the Web Audio API
+(no audio files), and vibrates phones that support it. The speaker in the
+header (and on About) turns both off; the choice is saved per browser.
+
+- `FeedbackLayer` handles the whole site: anything clickable taps, a mouse
+  entering it ticks softly, and changing page plays a page turn.
+- On any element, `data-sfx="select"` (or another sound name) picks the
+  sound, and `data-sfx="none"` opts out for controls that play their own.
+- Animations play their own: the Meet Devin push (a whoosh, and a thud as each
+  edge lands), the character loading in and switching, filters, tabs, the
+  service list opening, play on a short, and the contact form's sent/failed.
+- Nothing plays until the visitor has clicked or pressed a key (a browser
+  rule), and nothing vibrates before they've touched the page.
 
 ### Tokens
 

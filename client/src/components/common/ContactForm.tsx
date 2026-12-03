@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { motion, useAnimationControls } from "framer-motion";
+import { feedback } from "@/lib/feedback";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
@@ -18,6 +20,10 @@ type FormData = {
   message: string;
 };
 
+/** Paper fields: ink outline, a flag focus ring, no rounding. */
+const FIELD =
+  "h-12 rounded-none border-2 border-ink bg-paper text-base text-ink placeholder:text-ink/40 focus-visible:ring-flag focus-visible:ring-offset-0";
+
 const EMPTY: FormData = { name: "", email: "", subject: "", message: "" };
 
 /** Subject values the server maps to labels in `/api/contact`. */
@@ -31,7 +37,9 @@ const SUBJECTS = [
 const ContactForm = () => {
   const [formData, setFormData] = useState<FormData>(EMPTY);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sent, setSent] = useState(false);
   const { toast } = useToast();
+  const shake = useAnimationControls();
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -46,12 +54,17 @@ const ContactForm = () => {
 
     try {
       await apiRequest("POST", "/api/contact", formData);
+      feedback("success");
+      setSent(true);
+      window.setTimeout(() => setSent(false), 2600);
       toast({
         title: "Message sent",
         description: "Thanks for reaching out — I'll get back to you soon.",
       });
       setFormData(EMPTY);
     } catch {
+      feedback("error");
+      void shake.start({ x: [0, -10, 9, -6, 4, 0], transition: { duration: 0.45 } });
       toast({
         title: "Message failed to send",
         description: "Something went wrong. Please try again, or email me directly.",
@@ -63,10 +76,19 @@ const ContactForm = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <motion.form onSubmit={handleSubmit} animate={shake} className="relative space-y-5">
+      {/* Sent: a stamp lands on the paper */}
+      {sent && (
+        <span
+          className="poster pointer-events-none absolute right-2 top-0 z-10 border-[3px] border-flag px-3 py-2 text-4xl text-flag [animation:stamp_0.4s_cubic-bezier(0.3,0.7,0.4,1.3)_both]"
+          aria-hidden="true"
+        >
+          Sent!
+        </span>
+      )}
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="mb-2 block font-mono text-xs uppercase tracking-wider text-white/50">
+          <label htmlFor="name" className="label mb-2 block text-[11px] text-ink/60">
             Name
           </label>
           <Input
@@ -75,11 +97,11 @@ const ContactForm = () => {
             value={formData.name}
             onChange={handleChange}
             required
-            className="border-white/15 bg-white/5"
+            className={FIELD}
           />
         </div>
         <div>
-          <label htmlFor="email" className="mb-2 block font-mono text-xs uppercase tracking-wider text-white/50">
+          <label htmlFor="email" className="label mb-2 block text-[11px] text-ink/60">
             Email
           </label>
           <Input
@@ -89,13 +111,13 @@ const ContactForm = () => {
             value={formData.email}
             onChange={handleChange}
             required
-            className="border-white/15 bg-white/5"
+            className={FIELD}
           />
         </div>
       </div>
 
       <div>
-        <label htmlFor="subject" className="mb-2 block font-mono text-xs uppercase tracking-wider text-white/50">
+        <label htmlFor="subject" className="label mb-2 block text-[11px] text-ink/60">
           What's this about?
         </label>
         <Select
@@ -105,10 +127,10 @@ const ContactForm = () => {
           }
           required
         >
-          <SelectTrigger id="subject" className="border-white/15 bg-white/5">
+          <SelectTrigger id="subject" className={FIELD}>
             <SelectValue placeholder="Select a topic" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent className="rounded-none border-2 border-ink bg-paper text-ink">
             {SUBJECTS.map((s) => (
               <SelectItem key={s.value} value={s.value}>
                 {s.label}
@@ -119,7 +141,7 @@ const ContactForm = () => {
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-2 block font-mono text-xs uppercase tracking-wider text-white/50">
+        <label htmlFor="message" className="label mb-2 block text-[11px] text-ink/60">
           Message
         </label>
         <Textarea
@@ -130,18 +152,18 @@ const ContactForm = () => {
           required
           rows={6}
           placeholder="What are you building, and what would you need from me?"
-          className="border-white/15 bg-white/5 resize-none"
+          className={`${FIELD} h-auto resize-none`}
         />
       </div>
 
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full rounded-lg bg-[#ffde59] px-7 py-3.5 font-heading font-semibold text-black transition-colors duration-300 hover:bg-[#ffe98a] disabled:cursor-not-allowed disabled:opacity-60"
+        className="press w-full border-2 border-ink bg-flag px-7 py-4 text-lg font-bold text-paper hover:bg-ink disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? "Sending…" : "Send message"}
       </button>
-    </form>
+    </motion.form>
   );
 };
 

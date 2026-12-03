@@ -10,6 +10,7 @@ import {
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { about } from "@/content/site";
 import { cn } from "@/lib/utils";
+import { feedback } from "@/lib/feedback";
 
 export type Area = { left: number; top: number; width: number; height: number };
 
@@ -59,8 +60,14 @@ const CharacterSelect = ({ area, delay }: Props) => {
     }
   }, [devins]);
 
+  // He loads in with a scan and a little "ready" chime
+  useEffect(() => {
+    if (ready) feedback("spawn");
+  }, [ready]);
+
   const go = useCallback(
     (step: number) => {
+      feedback("swap");
       setDir(step);
       setIndex((i) => (i + step + devins.length) % devins.length);
     },
@@ -183,6 +190,7 @@ const CharacterSelect = ({ area, delay }: Props) => {
         transition={{ duration: 0.5, delay: ready ? 0.45 : 0 }}
       >
         <button
+          data-sfx="none"
           onClick={() => go(-1)}
           aria-label="Previous look"
           className="flex h-11 w-11 shrink-0 items-center justify-center bg-paper text-ink transition-colors hover:bg-flag hover:text-paper"
@@ -200,6 +208,7 @@ const CharacterSelect = ({ area, delay }: Props) => {
         </div>
 
         <button
+          data-sfx="none"
           onClick={() => go(1)}
           aria-label="Next look"
           className="flex h-11 w-11 shrink-0 items-center justify-center bg-paper text-ink transition-colors hover:bg-flag hover:text-paper"

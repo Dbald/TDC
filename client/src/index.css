@@ -3,32 +3,27 @@
 @tailwind utilities;
 
 :root {
-  --background: 0 0% 0%;
-  --foreground: 0 0% 100%;
-  --muted: 240 3.7% 15.9%;
-  --muted-foreground: 240 5% 64.9%;
-  --popover: 240 10% 3.9%;
-  --popover-foreground: 0 0% 98%;
-  --card: 240 10% 3.9%;
-  --card-foreground: 0 0% 98%;
-  --border: 240 3.7% 15.9%;
-  --input: 240 3.7% 15.9%;
-  --primary: 0 0% 0%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 0 0% 100%;
-  --secondary-foreground: 0 0% 0%;
-  --accent1: 50 100% 68%; /* Brand Gold: #ffde59 */
-  --accent2: 180 100% 50%; /* Electric Blue: #00FFFF */
-  --accent3: 0 100% 70%; /* Coral Red: #ff6b6b */
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 0 0% 98%;
-  --ring: 240 4.9% 83.9%;
-  --radius: 0.5rem;
-
-  /* Elevated surfaces, layered over pure black */
-  --surface-1: 0 0% 4%;
-  --surface-2: 0 0% 7%;
-  --hairline: 0 0% 100%;
+  /* shadcn/ui tokens, in the paper palette (dialogs, selects, toasts) */
+  --background: 30 78% 88%; /* paper #F8E0C8 */
+  --foreground: 240 10% 8%; /* ink #121216 */
+  --muted: 31 64% 83%; /* paper-deep */
+  --muted-foreground: 240 5% 34%;
+  --popover: 30 78% 88%;
+  --popover-foreground: 240 10% 8%;
+  --card: 30 78% 88%;
+  --card-foreground: 240 10% 8%;
+  --border: 240 10% 8%;
+  --input: 240 10% 8%;
+  --primary: 240 10% 8%;
+  --primary-foreground: 30 78% 88%;
+  --secondary: 213 100% 20%; /* deep #003068 */
+  --secondary-foreground: 30 78% 88%;
+  --accent: 31 64% 83%;
+  --accent-foreground: 240 10% 8%;
+  --destructive: 10 88% 53%; /* flag #F1401C */
+  --destructive-foreground: 30 78% 88%;
+  --ring: 10 88% 53%;
+  --radius: 0rem;
 }
 
 @layer base {
@@ -37,13 +32,11 @@
   }
 
   body {
-    @apply font-sans bg-background text-foreground antialiased;
+    @apply bg-paper font-humanist text-ink antialiased;
     overflow-x: hidden;
   }
 
-  /* Headings share one optical treatment across the site */
   h1, h2, h3, h4 {
-    @apply font-heading;
     text-wrap: balance;
   }
 
@@ -51,17 +44,22 @@
     text-wrap: pretty;
   }
 
+  ::selection {
+    background: #f1401c;
+    color: #f8e0c8;
+  }
+
   ::-webkit-scrollbar {
-    @apply w-1.5;
+    @apply w-2;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-[#121212];
+    @apply bg-paper-deep;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-[#333] rounded-sm;
+    @apply bg-ink;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-[#ffde59];
+    @apply bg-flag;
   }
 
   html {
@@ -70,7 +68,7 @@
 
   /* Keyboard focus is always visible, and always in brand */
   :focus-visible {
-    @apply outline-none ring-2 ring-[#ffde59] ring-offset-2 ring-offset-black rounded-sm;
+    @apply outline-none ring-2 ring-flag ring-offset-2 ring-offset-paper;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -88,78 +86,60 @@
 }
 
 @layer components {
-  .gradient-text {
-    @apply bg-gradient-to-r from-[#ffde59] to-[#00FFFF] bg-clip-text text-transparent;
+  /* Small mono label: section names, metadata */
+  .label {
+    @apply font-mono text-xs font-bold uppercase tracking-[0.24em];
   }
 
-  .animate-text-shine {
-    @apply bg-gradient-to-r from-[#ffde59] via-[#00FFFF] to-[#ff6b6b] bg-clip-text text-transparent bg-[length:300%_100%] animate-[textShine_8s_linear_infinite];
+  /*
+   * Printed button. Sits on a hard ink shadow, lifts a touch on hover and
+   * presses flat into the page when clicked: the visual half of the
+   * click sound.
+   */
+  .press {
+    box-shadow: 4px 4px 0 0 #121216;
+    transition:
+      transform 140ms cubic-bezier(0.3, 0.7, 0.4, 1.4),
+      box-shadow 140ms cubic-bezier(0.3, 0.7, 0.4, 1.4),
+      background-color 200ms,
+      color 200ms;
   }
-
-  /* The eyebrow label that opens most sections */
-  .eyebrow {
-    @apply font-mono text-xs md:text-sm tracking-[0.25em] uppercase text-[#ffde59];
+  .press:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 #121216;
   }
-
-  /* Display heading, used for page titles */
-  .display {
-    @apply font-heading font-bold leading-[1.05] tracking-[-0.02em];
+  .press:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 #121216;
+    transition-duration: 60ms;
   }
-
-  /* Body copy at reading width */
-  .lede {
-    @apply text-lg md:text-xl text-white/70 leading-relaxed;
+  /* On the deep-blue panels the shadow is paper-coloured ink */
+  .press-light {
+    box-shadow: 4px 4px 0 0 #f8e0c8;
   }
-
-  /* Standard raised surface: cards, panels, list rows */
-  .surface {
-    @apply bg-white/[0.03] border border-white/10 rounded-xl;
+  .press-light:hover {
+    box-shadow: 6px 6px 0 0 #f8e0c8;
   }
-
-  .surface-interactive {
-    @apply surface transition-all duration-300 hover:bg-white/[0.06] hover:border-white/20;
-  }
-
-  .neon-border {
-    @apply relative;
-  }
-
-  .neon-border::after {
-    content: '';
-    @apply absolute inset-0 border border-[#ffde59] opacity-0 transition-opacity duration-300 pointer-events-none;
-  }
-
-  .neon-border:hover::after {
-    @apply opacity-100 shadow-[0_0_10px_rgba(255,222,89,0.5),0_0_20px_rgba(255,222,89,0.3)];
-  }
-
-  .card-hover {
-    @apply transition-all duration-300;
-  }
-
-  .card-hover:hover {
-    @apply transform -translate-y-1 shadow-[0_10px_25px_-5px_rgba(255,222,89,0.4),0_8px_10px_-6px_rgba(0,255,255,0.3)];
+  .press-light:active {
+    box-shadow: 0 0 0 0 #f8e0c8;
   }
 }
 
-@keyframes textShine {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 100% 50%; }
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes glow {
-  0% { text-shadow: 0 0 5px rgba(176, 38, 255, 0.5), 0 0 10px rgba(176, 38, 255, 0.3); }
-  100% { text-shadow: 0 0 10px rgba(176, 38, 255, 0.8), 0 0 20px rgba(176, 38, 255, 0.5), 0 0 30px rgba(176, 38, 255, 0.3); }
+/* A slow stamp: ink pressing onto paper */
+@keyframes stamp {
+  0% { transform: scale(1.5) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(0.94) rotate(-4deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-5deg); opacity: 1; }
 }
 
 /* ==========================================================================
    Paper theme — the print/zine direction.
-   Scoped to `.theme-paper` so pages not yet converted keep the dark theme.
+   The whole site sits inside `.theme-paper`.
    Colors sampled directly from the design mockup.
    ========================================================================== */
 
@@ -172,6 +152,8 @@
 
   background-color: var(--paper);
   color: var(--ink);
+  /* Drifting hero layers poke past the edge; clip (unlike hidden) keeps sticky working */
+  overflow-x: clip;
   font-family: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
   isolation: isolate;
 }

@@ -9,6 +9,8 @@ import CharacterSelect, { selectArea } from "@/components/about/CharacterSelect"
 import { chipClass } from "@/components/hero/Chip";
 import { realmEntry } from "@/components/hero/plate";
 import { cn } from "@/lib/utils";
+import { feedback } from "@/lib/feedback";
+import SoundToggle from "@/components/feedback/SoundToggle";
 import { about, collaborators, site, socials, speakingPhotos, talks } from "@/content/site";
 import { featuredProjects } from "@/content/projects";
 
@@ -89,12 +91,16 @@ const AboutPage = () => {
         <Link href="/" aria-label="The Devinci Code — home" className={cn(chipClass, "px-4 py-2")}>
           <span className="wordmark text-3xl">TDC</span>
         </Link>
+        <div className="flex items-center gap-3">
+        <SoundToggle className={cn(chipClass, "h-12 w-12")} />
         <button
           onClick={leave}
+          data-sfx="none"
           className={cn(chipClass, "gap-2 px-5 py-3 text-base transition-colors hover:bg-ink hover:text-paper")}
         >
           Close <X className="h-4 w-4" aria-hidden="true" />
         </button>
+        </div>
       </motion.div>
 
       {/* Character profile */}
@@ -120,7 +126,7 @@ const AboutPage = () => {
           </dl>
         </div>
 
-        <Tabs.Root defaultValue="bio" className="flex min-h-0 flex-1 flex-col">
+        <Tabs.Root defaultValue="bio" onValueChange={() => feedback("select")} className="flex min-h-0 flex-1 flex-col">
           <Tabs.List
             aria-label="Profile sections"
             className="mt-3 flex shrink-0 gap-1 overflow-x-auto border-b-2 border-ink px-5 md:mt-4 md:px-8"
@@ -128,6 +134,7 @@ const AboutPage = () => {
             {TABS.map((t) => (
               <Tabs.Trigger
                 key={t.id}
+                data-sfx="none"
                 value={t.id}
                 className="shrink-0 px-2.5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink/55 transition-colors hover:text-ink data-[state=active]:bg-ink data-[state=active]:text-paper md:text-xs"
               >

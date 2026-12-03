@@ -7,7 +7,7 @@ export default {
     extend: {
       // Matches the families loaded in client/index.html
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["Fira Sans", "ui-sans-serif", "system-ui", "sans-serif"],
         // Paper design. Each family was matched against crops of the mockup.
         // Display: Archivo Black narrowed with the wdth axis (see .poster).
         display: ["Archivo", "Arial Black", "sans-serif"],
@@ -17,7 +17,7 @@ export default {
         tagline: ["Noto Sans", "ui-sans-serif", "system-ui", "sans-serif"],
         // Story-card captions — wider and rounder than Fira
         caption: ["Montserrat", "ui-sans-serif", "system-ui", "sans-serif"],
-        heading: ["Space Grotesk", "Inter", "ui-sans-serif", "sans-serif"],
+        heading: ["Fira Sans", "ui-sans-serif", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       borderRadius: {
