@@ -222,22 +222,44 @@ export const about = {
     plate: "/images/about-world.webp",
   },
   /**
-   * The video version of Meet Devin (Higgsfield), for landscape screens. The
-   * transition runs from the hero art to Devin floating full length; the idle
-   * loop starts and ends on that same frame, so the hand-off is seamless.
-   * Set to null to fall back to the code pull-back everywhere.
+   * The Meet Devin transition (Higgsfield) for landscape screens: from the
+   * hero art to Devin floating full length in the world, where the character
+   * select takes over. Set to null for the code pull-back everywhere.
    */
   video: {
     transition: "/video/meet-devin.mp4",
-    idle: "/video/about-idle.mp4",
     startPoster: "/video/meet-start.webp",
-    endPoster: "/video/meet-end.webp",
-  } as null | {
-    transition: string;
-    idle: string;
-    startPoster: string;
-    endPoster: string;
-  },
+  } as null | { transition: string; startPoster: string },
+  /**
+   * "Switch Devins": the character select on About. Illustrated (Higgsfield,
+   * from Devin's photos), one per outfit; the first is the one that loads in.
+   */
+  devins: [
+    {
+      id: "founder",
+      name: "The Founder",
+      src: "/images/devins/founder.webp",
+      alt: "Illustrated Devin in a grey henley, black pleated wide trousers and black loafers",
+    },
+    {
+      id: "builder",
+      name: "The Builder",
+      src: "/images/devins/builder.webp",
+      alt: "Illustrated Devin in a forest-green sweater over a black shirt, black wide-leg jeans, white sneakers and a crossbody bag",
+    },
+    {
+      id: "teacher",
+      name: "The Teacher",
+      src: "/images/devins/teacher.webp",
+      alt: "Illustrated Devin in a brown hoodie, beige cargo pants and white sneakers",
+    },
+    {
+      id: "speaker",
+      name: "The Speaker",
+      src: "/images/devins/speaker.webp",
+      alt: "Illustrated Devin in a burgundy sweater, grey pinstripe pleated trousers and black tassel loafers",
+    },
+  ],
   class: "Creative technologist",
   guild: "Devinci Global",
   bio: [

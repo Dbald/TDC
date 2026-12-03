@@ -109,13 +109,20 @@ About (`client/src/pages/about.tsx`) has two renderers, chosen once per visit:
 
 - **Video** (`components/about/AboutVideo.tsx`) — landscape screens without
   reduced motion. The transition video pulls back from the close-up to Devin
-  floating full length; the idle loop starts and ends on that same frame and
-  takes over underneath. Short cross-fades hide the small differences at each
-  hand-off. The transition is prefetched when someone hovers Meet Devin.
+  floating full length, then dissolves into the still world plate as the
+  character select loads in. The transition is prefetched when someone hovers
+  Meet Devin.
 - **Code** (`components/about/AboutWorld.tsx`) — phones (a 16:9 frame would crop
   Devin out of a tall screen) and reduced motion. The full-body cutout is
   scaled face-to-face with the close-up and pulled back in code, then floats
-  in front of the same world plate.
+  in front of the same world plate, fading out as the character select loads in.
+
+Both end on the **character select** (`components/about/CharacterSelect.tsx`):
+"switch Devins", one illustrated Devin per outfit (`about.devins` in
+`site.ts`, images in `public/images/devins/`). Arrows, swipe or ←/→ switch
+between them (←/→ are left alone inside the profile tabs); the figure tilts
+with the pointer. To add an outfit, drop a transparent, trimmed webp in that
+folder and add an entry.
 
 Setting `about.video` to `null` in `site.ts` sends everyone down the code path.
 
@@ -134,8 +141,8 @@ stray fragments removed.
 | `world-moon.webp` | The moon, lifted from the art, for the orbit layer |
 | `about-world.webp` | The space Devin floats in on About (Higgsfield) |
 | `../video/meet-devin.mp4` | Meet Devin transition, 4s 1080p H.264 (Higgsfield, re-encoded from HEVC) |
-| `../video/about-idle.mp4` | About idle loop, 6s 720p, seamless (Higgsfield) |
-| `../video/meet-*.webp` | Posters: the videos' exact first and last frames |
+| `../video/meet-start.webp` | Poster: the transition's exact first frame |
+| `devins/*.webp` | Illustrated Devins for the character select (Higgsfield, from Devin's outfit photos) |
 | `story-ocean.webp` | Interim art for the Ocean Explorer card |
 | `building/*.webp` | Concept art for Currently Building (Higgsfield), always captioned "Concept art" |
 | `../models/tdc.glb` | The 3D TDC mark (Higgsfield image → mesh, 9.3k triangles; textures shrunk to 1024px webp, 7.1 MB → 691 KB) |

@@ -6,6 +6,7 @@ import { ArrowUpRight, X } from "lucide-react";
 import Seo from "@/components/common/Seo";
 import AboutWorld from "@/components/about/AboutWorld";
 import AboutVideo from "@/components/about/AboutVideo";
+import CharacterSelect, { selectArea } from "@/components/about/CharacterSelect";
 import { chipClass } from "@/components/hero/Chip";
 import { prefersRealmVideo, realmEntry } from "@/components/hero/plate";
 import { cn } from "@/lib/utils";
@@ -65,6 +66,15 @@ const AboutPage = () => {
   // The profile arrives as the arrival settles: near the end of the 4s video,
   // or once the code pull-back has mostly finished
   const delay = fromHero ? (useVideo ? 3.1 : 1.55) : 0.45;
+  // The character loads in as the photo of Devin hands over to it
+  const spawn = fromHero ? (useVideo ? 3.75 : 2.1) : 0.35;
+
+  const [area, setArea] = useState(() => selectArea(window.innerWidth, window.innerHeight));
+  useEffect(() => {
+    const onResize = () => setArea(selectArea(window.innerWidth, window.innerHeight));
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   return (
     <div className="fixed inset-0 z-[60]">
@@ -77,6 +87,8 @@ const AboutPage = () => {
       >
         {useVideo ? <AboutVideo fromHero={fromHero} /> : <AboutWorld fromHero={fromHero} />}
       </motion.div>
+
+      <CharacterSelect area={area} delay={spawn} />
 
       {/* Way back out */}
       <motion.div

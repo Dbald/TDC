@@ -112,7 +112,9 @@ const AboutWorld = ({ fromHero }: Props) => {
 
   const artOpacity = useRamp(p, 0, 0.12, 1, 0);
   const portraitOpacity = useRamp(p, 0.1, 0.4, 1, 0);
-  const figOpacity = useRamp(p, 0.04, 0.24, 0, 1);
+  // The photo figure exists only for the pull-back: in at the start, out
+  // at the end as the character select loads him in
+  const figOpacity = useTransform(p, [0.04, 0.24, 0.9, 1], [0, 1, 1, 0], { clamp: true });
   const worldOpacity = useRamp(p, 0.08, 0.35, 0, 1);
 
   const float = reduce
@@ -137,7 +139,8 @@ const AboutWorld = ({ fromHero }: Props) => {
         />
       </motion.div>
 
-      {/* Devin, full length, floating */}
+      {/* Devin, full length: only while the camera pulls back */}
+      {playPullBack && (
       <motion.div
         className="absolute"
         style={{ left: figLeft, top: figTop, width: figW, height: figH, opacity: figOpacity }}
@@ -152,6 +155,7 @@ const AboutWorld = ({ fromHero }: Props) => {
           draggable={false}
         />
       </motion.div>
+      )}
 
       {/* The close-up it pulls back from: the full art, with the cut-out portrait above it */}
       {playPullBack && (

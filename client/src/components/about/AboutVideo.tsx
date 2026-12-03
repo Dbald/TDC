@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { about } from "@/content/site";
 import { prefersRealmVideo } from "@/components/hero/plate";
@@ -9,63 +9,41 @@ type Props = {
 };
 
 /**
- * About on landscape screens: Devin floating in the world, as video.
+ * About on landscape screens. Arriving through Meet Devin, the transition
+ * video plays from the hero art (the frame the push ends on) to Devin
+ * floating full length; then it dissolves into the world, where the character
+ * select loads him in. Arriving any other way, the world simply fades in.
  *
- * Arriving through Meet Devin, the transition video plays from the hero art
- * (the frame the expand ends on) to Devin floating full length. The idle loop
- * sits underneath, loaded and paused on that same frame, and takes over when
- * the transition ends, so the hand-off has no visible cut. Arriving any other
- * way, the idle loop simply fades in.
- *
- * If a video can't play (autoplay blocked, slow network), the posters carry
- * the scene: the transition gives up after a few seconds and hands over.
+ * The real art sits over the video's first frame and fades once the video is
+ * moving: the video starts a touch softer and warmer than the art.
  */
 const AboutVideo = ({ fromHero }: Props) => {
   const v = about.video!;
-  const idleRef = useRef<HTMLVideoElement>(null);
-  const [phase, setPhase] = useState<"transition" | "idle">(fromHero ? "transition" : "idle");
-  // The video's first frame is a touch softer and warmer than the art, so the
-  // real art (the frame the expand ended on) sits on top and fades out once
-  // the video is actually moving
+  const [phase, setPhase] = useState<"transition" | "done">(fromHero ? "transition" : "done");
   const [playing, setPlaying] = useState(false);
-  // The transition stays mounted while it fades out over the idle loop
-  const [transitionGone, setTransitionGone] = useState(!fromHero);
+  const done = () => setPhase("done");
 
-  // Start the idle loop the moment it takes over
-  useEffect(() => {
-    if (phase !== "idle") return;
-    idleRef.current?.play().catch(() => {
-      /* poster remains: the scene still reads, just without motion */
-    });
-  }, [phase]);
-
-  const toIdle = () => setPhase("idle");
-
-  // Safety net: if the transition hasn't started playing soon, move on
+  // Safety net: if the transition never gets going, move on
   useEffect(() => {
     if (phase !== "transition") return;
-    const t = window.setTimeout(toIdle, 9000);
+    const t = window.setTimeout(done, 9000);
     return () => window.clearTimeout(t);
   }, [phase]);
 
   return (
     <div className="fixed inset-0 overflow-hidden" style={{ backgroundColor: about.world.color }}>
-      <motion.video
-        ref={idleRef}
+      <motion.img
+        src={about.world.plate}
+        alt=""
+        aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover"
-        src={v.idle}
-        poster={v.endPoster}
-        muted
-        loop
-        playsInline
-        preload="auto"
         initial={{ opacity: fromHero ? 1 : 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
-        aria-label={about.figure.alt}
+        draggable={false}
       />
 
-      {!transitionGone && (
+      {fromHero && (
         <motion.video
           className="absolute inset-0 h-full w-full object-cover"
           src={v.transition}
@@ -74,11 +52,11 @@ const AboutVideo = ({ fromHero }: Props) => {
           playsInline
           preload="auto"
           onPlaying={() => setPlaying(true)}
-          onEnded={toIdle}
-          onError={toIdle}
+          onEnded={done}
+          onError={done}
           animate={{ opacity: phase === "transition" ? 1 : 0 }}
-          transition={{ duration: 0.35 }}
-          onAnimationComplete={() => phase === "idle" && setTransitionGone(true)}
+          // A slow dissolve: photo-Devin fades as the character loads in
+          transition={{ duration: 0.7 }}
           aria-hidden="true"
         />
       )}
@@ -89,7 +67,7 @@ const AboutVideo = ({ fromHero }: Props) => {
           alt=""
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           initial={{ opacity: 1 }}
-          animate={{ opacity: playing || phase === "idle" ? 0 : 1 }}
+          animate={{ opacity: playing || phase === "done" ? 0 : 1 }}
           transition={{ duration: 0.35 }}
           aria-hidden="true"
         />
