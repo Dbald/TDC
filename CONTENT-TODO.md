@@ -99,11 +99,9 @@ forward, since I could not verify it. Add it back if it's accurate.
 ## 6. Artwork for the paper redesign
 
 Done: the hero uses your original artwork, with the moon orbiting on its own
-layer; Meet Devin plays a pull-back video into About, where you float in a
-generated world and load in as an illustrated character you can switch
-between four outfits. The video's first and last frames are your real photos;
-the motion between them is AI-generated, and the mid-move frames are slightly
-smoother than your photo (softer skin, a thinner goatee).
+layer; Meet Devin pushes the page aside and dissolves into a generated world,
+where you load in as an illustrated character you can switch between four
+outfits.
 
 - [ ] **Character names.** The four Devins are called The Founder, The
       Builder, The Teacher and The Speaker (`about.devins` in `site.ts`).

@@ -201,35 +201,12 @@ export const stories = [
  * Everything here is real content: no invented stats or ratings.
  */
 export const about = {
-  /**
-   * Devin full-body, cut out of the studio photo (transparent PNG → webp).
-   * `face` is measured the same way as `site.hero.face`, as fractions of this image.
-   */
-  figure: {
-    src: "/images/devin-fullbody.webp",
-    alt: "Devin Baldwin, full length, floating in space",
-    aspect: 1024 / 1536,
-    face: { x: 0.4937, y: 0.0983, w: 0.1494 },
-  },
-  /**
-   * The space Devin floats in. Until a clean plate exists (the hero art with
-   * Devin and the moon removed), the world is assembled from pieces of the
-   * hero art: its blue, the Earth's horizon and the moon.
-   */
+  /** The space Devin's characters stand in. */
   world: {
     color: "#05326b",
     /** The space Devin floats in (Higgsfield, in the hero art's print style). */
     plate: "/images/about-world.webp",
   },
-  /**
-   * The Meet Devin transition (Higgsfield) for landscape screens: from the
-   * hero art to Devin floating full length in the world, where the character
-   * select takes over. Set to null for the code pull-back everywhere.
-   */
-  video: {
-    transition: "/video/meet-devin.mp4",
-    startPoster: "/video/meet-start.webp",
-  } as null | { transition: string; startPoster: string },
   /**
    * "Switch Devins": the character select on About. Illustrated (Higgsfield,
    * from Devin's photos), one per outfit; the first is the one that loads in.

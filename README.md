@@ -105,26 +105,17 @@ Each face was matched against crops of the mockup, not picked by eye:
   It ends exactly on the frame About starts on. Where the layout stacks
   (phones), the headline sits above the panel and goes up with the header.
 
-About (`client/src/pages/about.tsx`) has two renderers, chosen once per visit:
+About (`client/src/pages/about.tsx`) is the world (`components/about/AboutWorld.tsx`):
+one space plate, drifting slowly. Arriving through Meet Devin, it starts on the
+exact frame the push ended on (`realmBox` in `hero/plate.ts`) and that frame
+dissolves into the world.
 
-- **Video** (`components/about/AboutVideo.tsx`) — landscape screens without
-  reduced motion. The transition video pulls back from the close-up to Devin
-  floating full length, then dissolves into the still world plate as the
-  character select loads in. The transition is prefetched when someone hovers
-  Meet Devin.
-- **Code** (`components/about/AboutWorld.tsx`) — phones (a 16:9 frame would crop
-  Devin out of a tall screen) and reduced motion. The full-body cutout is
-  scaled face-to-face with the close-up and pulled back in code, then floats
-  in front of the same world plate, fading out as the character select loads in.
-
-Both end on the **character select** (`components/about/CharacterSelect.tsx`):
+The world holds the **character select** (`components/about/CharacterSelect.tsx`):
 "switch Devins", one illustrated Devin per outfit (`about.devins` in
 `site.ts`, images in `public/images/devins/`). Arrows, swipe or ←/→ switch
 between them (←/→ are left alone inside the profile tabs); the figure tilts
 with the pointer. To add an outfit, drop a transparent, trimmed webp in that
 folder and add an entry.
-
-Setting `about.video` to `null` in `site.ts` sends everyone down the code path.
 
 ### Images
 
@@ -136,12 +127,9 @@ stray fragments removed.
 | --- | --- |
 | `hero-plate.webp` | The original art, framed as in the mockup (central 89%) |
 | `hero-portrait.webp` | Devin cut out of the full original, for the pop-out |
-| `devin-fullbody.webp` | Devin cut out of the studio photo, for About |
 | `hero-background.webp` | The hero art with Devin and the moon removed (Higgsfield edit), on the panel's canvas |
 | `world-moon.webp` | The moon, lifted from the art, for the orbit layer |
 | `about-world.webp` | The space Devin floats in on About (Higgsfield) |
-| `../video/meet-devin.mp4` | Meet Devin transition, 4s 1080p H.264 (Higgsfield, re-encoded from HEVC) |
-| `../video/meet-start.webp` | Poster: the transition's exact first frame |
 | `devins/*.webp` | Illustrated Devins for the character select (Higgsfield, from Devin's outfit photos) |
 | `story-ocean.webp` | Interim art for the Ocean Explorer card |
 | `building/*.webp` | Concept art for Currently Building (Higgsfield), always captioned "Concept art" |

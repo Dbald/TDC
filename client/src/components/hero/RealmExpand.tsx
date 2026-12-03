@@ -2,8 +2,8 @@ import { useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { animate, cubicBezier, motion, useMotionValue } from "framer-motion";
 import { PopOut, SceneArt } from "./PlateScene";
-import { about, site } from "@/content/site";
-import { prefersRealmVideo, realmBox, videoArtBox } from "./plate";
+import { site } from "@/content/site";
+import { realmBox } from "./plate";
 
 /*
  * "Meet Devin" — Devin pushes the page out of his way.
@@ -55,12 +55,8 @@ function collectPushed(from: DOMRect): Pushed[] {
 const RealmExpand = ({ from, onDone }: { from: DOMRect; onDone: () => void }) => {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
-  // End exactly where the next view begins: the video's first frame on
-  // landscape screens, the code pull-back's first frame elsewhere
-  const end = useMemo(
-    () => (prefersRealmVideo(!!about.video) ? videoArtBox(vw, vh) : realmBox(vw, vh)),
-    [vw, vh]
-  );
+  // End exactly where About begins
+  const end = useMemo(() => realmBox(vw, vh), [vw, vh]);
 
   // Frame (the visible window onto Devin's world), in viewport px
   const fL = useMotionValue(from.left);

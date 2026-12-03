@@ -5,10 +5,9 @@ import * as Tabs from "@radix-ui/react-tabs";
 import { ArrowUpRight, X } from "lucide-react";
 import Seo from "@/components/common/Seo";
 import AboutWorld from "@/components/about/AboutWorld";
-import AboutVideo from "@/components/about/AboutVideo";
 import CharacterSelect, { selectArea } from "@/components/about/CharacterSelect";
 import { chipClass } from "@/components/hero/Chip";
-import { prefersRealmVideo, realmEntry } from "@/components/hero/plate";
+import { realmEntry } from "@/components/hero/plate";
 import { cn } from "@/lib/utils";
 import { about, collaborators, site, socials, speakingPhotos, talks } from "@/content/site";
 import { featuredProjects } from "@/content/projects";
@@ -60,14 +59,10 @@ const AboutPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Decided once per visit, so a resize mid-transition can't swap renderers
-  const [useVideo] = useState(() => prefersRealmVideo(!!about.video));
-
-  // The profile arrives as the arrival settles: near the end of the 4s video,
-  // or once the code pull-back has mostly finished
-  const delay = fromHero ? (useVideo ? 3.1 : 1.55) : 0.45;
-  // The character loads in as the photo of Devin hands over to it
-  const spawn = fromHero ? (useVideo ? 3.75 : 2.1) : 0.35;
+  // Arriving through Meet Devin, the hero art dissolves into the world; the
+  // character loads in as it clears, and the profile follows
+  const spawn = fromHero ? 0.4 : 0.35;
+  const delay = fromHero ? 0.55 : 0.45;
 
   const [area, setArea] = useState(() => selectArea(window.innerWidth, window.innerHeight));
   useEffect(() => {
@@ -80,13 +75,7 @@ const AboutPage = () => {
     <div className="fixed inset-0 z-[60]">
       <Seo title="About" path="/about" description={site.intro} />
 
-      <motion.div
-        initial={{ opacity: fromHero ? 1 : 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-      >
-        {useVideo ? <AboutVideo fromHero={fromHero} /> : <AboutWorld fromHero={fromHero} />}
-      </motion.div>
+      <AboutWorld fromHero={fromHero} />
 
       <CharacterSelect area={area} delay={spawn} />
 
@@ -95,7 +84,6 @@ const AboutPage = () => {
         className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-[var(--gutter)] pt-[var(--gutter)]"
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
-        // The way out shows early, even while the pull-back is still playing
         transition={{ duration: 0.5, delay: fromHero ? 0.5 : 0.45 }}
       >
         <Link href="/" aria-label="The Devinci Code — home" className={cn(chipClass, "px-4 py-2")}>
