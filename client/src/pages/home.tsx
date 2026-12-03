@@ -10,7 +10,7 @@ import Stories from "@/components/sections/Stories";
 import { featuredProjects } from "@/content/projects";
 import { featuredCode } from "@/content/code";
 import { currentBuilds } from "@/content/building";
-import { collaborators, site } from "@/content/site";
+import { collaborators, homeSections, site } from "@/content/site";
 
 const HomePage = () => (
   <>
@@ -20,6 +20,7 @@ const HomePage = () => (
     <Stories />
 
     {/* Work, immediately after the introduction */}
+    {homeSections.selectedWork && (
     <section className="py-14 md:py-20">
       <div className="mx-auto max-w-[1700px] px-[var(--gutter)]">
         <Reveal>
@@ -36,7 +37,10 @@ const HomePage = () => (
       </div>
     </section>
 
+    )}
+
     {/* Who the work has been done with */}
+    {homeSections.collaborators && (
     <section className="border-y-2 border-ink/15 py-10 md:py-12">
       <div className="mx-auto max-w-[1700px] px-[var(--gutter)]">
         <p className="mb-7 font-mono text-xs font-bold uppercase tracking-[0.28em] text-ink/50">
@@ -55,6 +59,8 @@ const HomePage = () => (
         </div>
       </div>
     </section>
+
+    )}
 
     {/* How I think */}
     <section className="py-14 md:py-20">

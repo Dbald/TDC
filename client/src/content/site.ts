@@ -174,6 +174,16 @@ export const talks = [
  * "Inside my classroom" and "On stage at AWE" use real photographs of Devin's
  * teaching and AWE panel. "Ocean Explorer" uses interim art from the mockup.
  */
+/**
+ * Homepage sections that are ready to be seen. Flip one to true when its
+ * content is: Selected Work once the projects have screenshots, the logo
+ * row once each logo links to the work done together.
+ */
+export const homeSections = {
+  selectedWork: false,
+  collaborators: false,
+};
+
 export const stories = [
   {
     title: "Inside my classroom",
